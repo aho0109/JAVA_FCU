@@ -2,7 +2,7 @@ package com.lee.self_practice.object_basic.b01_method;
 
 import java.util.Arrays;
 
-public class CallByRef {
+public class M00_CallByRef {
     // 為何要加static???
     static People01 p1 = new People01();
     static Poeple02 p2 = new Poeple02();

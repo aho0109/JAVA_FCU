@@ -1,6 +1,6 @@
 package com.lee.self_practice.object_basic.b01_method;
 
-public class CallByValue {
+public class M00_CallByValue {
     public static void main(String[] args) {
         Customer c1 = new Customer("Justin");
         some(c1);
