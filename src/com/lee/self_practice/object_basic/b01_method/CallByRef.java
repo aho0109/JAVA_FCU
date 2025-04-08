@@ -62,7 +62,7 @@ public class CallByRef {
         for (int i = 0; i < x.length && i < y.length; i++) {
             x[i] = y[i];
         }
-        // 看下方筆記吧哈哈，一言難盡
+        // 看下方筆記吧哈哈，一言難盡啦
     }
 }
 
