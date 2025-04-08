@@ -1,4 +1,4 @@
-package com.lee.self_practice.object_basic.b02_object;
+package com.lee.self_practice.object_basic.b02_object.Cash;
 
 public class CashApp {
     public static void main(String[] args) {
