@@ -3,7 +3,9 @@ package com.lee.self_practice.object_basic.b03_extends;
 public class Extends00 {
     public static void main(String[] args) {
         Child child = new Child();
-        //Child01 child01 = new Child01("爸爸發財");
+        Child01 child01 = new Child01("發財");
+        Child02 child02 = new Child02();
+        Child02 child02_2 = new Child02("發財2");
     }
 }
 
@@ -42,3 +44,22 @@ class Child01 extends Parent01 {
 //        System.out.println("子類01建構子01");
 //    }
 //}
+
+class Parent02 {
+    Parent02() {
+        System.out.println("哎呀被發現了");
+    }
+    Parent02(String s) {
+        System.out.println("老爸有有引數的建構子02，引數為:" + s);
+    }
+}
+
+class Child02 extends Parent02 {
+    Child02() {
+
+    }
+    Child02(String s) {
+        super(s);
+        System.out.println("子類02建構子02");
+    }
+}
