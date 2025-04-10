@@ -6,6 +6,9 @@ public class Extends00 {
         Child01 child01 = new Child01("發財");
         Child02 child02 = new Child02();
         Child02 child02_2 = new Child02("發財2");
+
+        Child03 child03 = new Child03();
+        child03.test();
     }
 }
 
@@ -61,5 +64,11 @@ class Child02 extends Parent02 {
     Child02(String s) {
         super(s);
         System.out.println("子類02建構子02");
+    }
+}
+
+class Child03 extends Parent02 {
+    void test() {
+        System.out.println("clean");
     }
 }
