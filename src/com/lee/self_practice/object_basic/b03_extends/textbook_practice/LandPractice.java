@@ -83,6 +83,7 @@ class Triangle extends Land {
 
 // 多寫一個Utility類別，處理輸出最大面積者
 class Utility {
+    // 找出面積最大者
     String[] maxOne(Land...lan) {
         double max = 0;
         Land maxLand = null;
@@ -95,6 +96,7 @@ class Utility {
         return new String[]{maxLand.getClass().getSimpleName(), String.valueOf(max)};
     }
 
+    // 找出面積最大者
     Land maxOne02(Land...lan) {
         double max = 0;
         Land maxLand = null;
@@ -106,4 +108,6 @@ class Utility {
         }
         return maxLand;
     }
+
+
 }
