@@ -9,16 +9,49 @@ import java.time.LocalDateTime;
 // 最後請你在 main() 方法中，建立三種帳號物件，並呼叫各自的功能方法（例如 user.postArticle()）
 public class Aapp {
     public static void main(String[] args) {
-        Guest guest = new Guest();
-        System.out.println(guest.getUserName());
-        System.out.println(guest.getEmail());
-        System.out.println(guest.getTime());
 
-        Article article001 = new Article();
-        System.out.println(article001);
-        Admin admin001 = new Admin("管理員一號", "這是信箱");
-        admin001.deleteArticle(article001);
-        System.out.println(article001 == null ? "文章已刪除": article001);
+        //// 測試遊客
+        //Guest guest = new Guest();
+        //System.out.println(guest.getUserName());
+        //System.out.println(guest.getEmail());
+        //System.out.println(guest.getTime());
+        //
+        //Article article001 = new Article();
+        //System.out.println(article001.getContent());
+        //
+        //Admin admin001 = new Admin("管理員一號", "這是信箱");
+        //admin001.deleteArticle(article001);
+        //System.out.println(article001.getContent());
+        //
+        //Account account = new Account();
+        //System.out.println(account.toString());
+        //System.out.println(admin001.toString());
+        //
+
+        Admin admin001 = new Admin("管理員一號", "admin@gmail");
+        User user001 = new User("會員一號", "user@gmail", 5);
+        Guest guest001 = new Guest();
+
+        // 測試身分資訊
+        System.out.println(admin001.toString());
+        System.out.println(user001.toString());
+        System.out.println(guest001.toString());
+
+        // 瀏覽功能
+        System.out.println(admin001.browse());
+        System.out.println(user001.browse());
+        System.out.println(guest001.browse());
+
+        // 使用者新增文章
+        //user001.postArticle("我是會員一號，大家安安");
+        Article temp = user001.postArticle02("我是會員一號，大家安安");
+        System.out.println(temp.getContent());
+        // 更新文章
+        user001.updateArticle(temp, "我是會員一號，我家的貓會後空翻");
+        System.out.println(temp.getContent());
+        // 管理者刪除該文章
+        admin001.deleteArticle(temp);
+        System.out.println(temp.getContent());
     }
 }
 
