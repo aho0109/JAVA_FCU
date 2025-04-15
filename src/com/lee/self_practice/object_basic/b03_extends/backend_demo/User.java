@@ -7,7 +7,7 @@ class User extends Account {
 
     // 瀏覽文章
     @Override
-    String browse() {
+    public String browse() {
         return "你是會員，當然可以" + super.browse();
     }
 

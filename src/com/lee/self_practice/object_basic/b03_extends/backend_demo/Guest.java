@@ -5,12 +5,11 @@ class Guest extends Account {
 
     // 不需再寫toString
 
-    // 瀏覽
+    // 瀏覽文章
     @Override
-    String browse() {
+    public String browse() {
         return "可憐，只能" + super.browse();
     }
-
 
 }
 

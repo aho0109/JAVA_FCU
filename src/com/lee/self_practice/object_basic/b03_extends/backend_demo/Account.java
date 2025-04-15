@@ -3,7 +3,8 @@ package com.lee.self_practice.object_basic.b03_extends.backend_demo;
 import java.time.LocalDateTime;
 
 class Account {
-    private final boolean isAdmin = false;
+    // 原本寫private，GPT建議protected，才是達到繼承和覆蓋
+    protected final boolean isAdmin = false;
     private String userName;
     private String email;
     private final String time;
@@ -21,7 +22,8 @@ class Account {
     // 瀏覽
     // 全員皆可瀏覽，但依據權限別有不同提示
     // 後續子類以【覆寫】aka【多型】實現browse()方法
-    String browse() {
+    // GPT建議public
+    public String browse() {
         return "瀏覽頁面";
     }
 

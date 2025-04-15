@@ -6,9 +6,9 @@ class Admin extends Account {
 
     // 不需再寫toString
 
-    // 瀏覽
+    // 瀏覽文章
     @Override
-    String browse() {
+    public String browse() {
         return "你是管理者，當然可以" + super.browse();
     }
 

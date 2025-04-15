@@ -4,7 +4,7 @@ package com.lee.self_practice.object_basic.b03_extends.backend_demo;
 public class Article {
     private boolean isDelete = false;
 
-    String str;
+    private String str;
 
     // 暫時用建構子模擬新增文章
     public Article(String str) {
