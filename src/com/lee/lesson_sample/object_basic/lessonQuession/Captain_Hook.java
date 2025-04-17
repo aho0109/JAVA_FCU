@@ -3,6 +3,7 @@ package com.lee.lesson_sample.object_basic.lessonQuession;
 import java.util.Arrays;
 import java.util.Scanner;
 
+// 遊戲規則，另立class
 public class Captain_Hook {
     public static void main(String[] args) {
         Hook hook = new Hook();
