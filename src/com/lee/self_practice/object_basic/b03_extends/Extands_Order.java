@@ -26,5 +26,4 @@ class NormalMemeber extends Member{
 }
 
 class VipMember extends NormalMemeber{
-    int level =
 }
