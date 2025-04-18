@@ -1,4 +1,4 @@
-package com.lee.self_practice.object_basic.abstract_and_interface;
+package com.lee.self_practice.object_basic.b04_abstract_and_interface;
 
 public class Demo {
 
