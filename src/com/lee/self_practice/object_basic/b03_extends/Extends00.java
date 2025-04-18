@@ -15,6 +15,11 @@ public class Extends00 {
 class Parent {
     // JAVA自動幫建立空引數建構子Parent() {};
     // 而且是絕對偷偷幫你加，除非你自己有寫非空建構子or做事的空建構子
+
+    // 父類公開的變數，子代可以直接呼叫使用
+    public int parentInt = 50;
+    // 私有的就不行，要父類另提供方法，子代才能有限制的取得
+    private int parentIntPrivate = 50;
 }
 
 class Child extends Parent {
@@ -22,6 +27,16 @@ class Child extends Parent {
         // JAVA自動幫建立super();
         // 而且是絕對偷偷幫你加，除非你自己寫有引數的super(...);
         System.out.println("子類建構子");
+    }
+
+    // 父類公開的變數，子代可以直接呼叫使用
+    void showInt() {
+        System.out.println(parentInt);
+    }
+
+    // 私有的就不行，要父類另提供方法，子代才能有限制的取得
+    void showIntPrivate() {
+        //System.out.println(parentIntPrivate);
     }
 }
 
