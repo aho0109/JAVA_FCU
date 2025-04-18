@@ -2,17 +2,27 @@ package com.lee.self_practice.object_basic.b05_innerClass;
 
 // 外部類別
 class Outter {
-    private int i = 1, j = 2; // 實體變數
+    private int i = 1;
+    int j = 2; // 實體變數
     static int k = 3;         // 靜態變數
+
+
+    Outter() {
+        System.out.println("我是Outter的建構子");
+    }
 
     // 內部類別
     class Inner {
-        int j = 4, k = 5;  // 遮蓋了外部變數 j、k
+        int j = 4;
+        int k = 5;  // 遮蓋了外部變數 j、k
+        static int m = 11;
+
+        Inner() {
+            System.out.println("我是Inner的建構子");
+        }
+
         void print() {
-            System.out.print(i);             //存取外部實體變數
-            System.out.print(Outter.this.j); //存取被遮蓋的外部實體變數
-            System.out.print(Outter.k);      //存取被遮蓋的外部靜態變數
-            System.out.println(j);           //存取內部實體變數
+            System.out.println("我是Inner的方法");
         }
     }
 
@@ -26,8 +36,14 @@ class Outter {
 public class InnerClass {
     public static void main(String[] argv) {
         Outter or = new Outter();         // 建立外部物件
+        System.out.println();
+
         or.callInner();                   // 呼叫外部物件的方法
+        System.out.println();
+
         Outter.Inner ir = or.new Inner(); // 用外部物件建立內部物件
+        System.out.println();
+
         ir.print();
     }
 }
