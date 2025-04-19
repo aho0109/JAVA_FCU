@@ -1,6 +1,6 @@
 package com.lee.self_practice.object_basic.b03_extends;
 
-public class Extends00 {
+public class ExtendsConstructor {
     public static void main(String[] args) {
         Child child = new Child();
         Child01 child01 = new Child01("發財");

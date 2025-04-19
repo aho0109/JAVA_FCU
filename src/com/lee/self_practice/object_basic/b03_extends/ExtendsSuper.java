@@ -1,6 +1,6 @@
 package com.lee.self_practice.object_basic.b03_extends;
 
-public class SuperDemo {
+public class ExtendsSuper {
     public static void main(String[] args) {
         CScore Peter = new CScore(70, 85);
         Peter.showScore();

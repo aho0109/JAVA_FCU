@@ -2,7 +2,7 @@ package com.lee.self_practice.object_basic.b03_extends;
 
 // (看00)建立子類別的物件(實例)時，JAVA會自動呼叫父類別的空建構子
 // (看01)因此，子類別可以只初始化自己的成員變數，繼承而來的變數交由父類別的空建構子初始化
-public class ExtandsDemo00 {
+public class ExtendsDemoMS00 {
     public static void main(String[] args) {
         GM gm = new GM();System.out.println("==================================");
         Gundam gundam = new Gundam();System.out.println("==================================");

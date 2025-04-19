@@ -1,6 +1,6 @@
 package com.lee.self_practice.object_basic.b03_extends;
 
-public class Extands_Order {
+public class ExtendsOrder {
 
 }
 
