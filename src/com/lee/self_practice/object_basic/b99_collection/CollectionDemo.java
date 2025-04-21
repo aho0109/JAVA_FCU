@@ -1,8 +1,8 @@
-package com.lee.self_practice.object_basic.b99_collections;
+package com.lee.self_practice.object_basic.b99_collection;
 
 import java.util.*;
 
-public class CollectionsDemo {
+public class CollectionDemo {
     public static void main(String[] args) {
         Collection<String> hashset = new HashSet<>();
         //hashset.addAll();
