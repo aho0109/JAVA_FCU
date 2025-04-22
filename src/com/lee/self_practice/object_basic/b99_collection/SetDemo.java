@@ -17,7 +17,7 @@ public class SetDemo {
         System.out.println(set); // [banana, apple]（順序不保證）
 
 //      ✅ addAll(Collection<? extends E> c)
-//      用途：把另一個集合中的所有元素加入本集合（不會加入重複的）。
+//      用途：把另一個集合中的所有元素加入本集合（會忽略重複的）。
         Set<String> set1 = new HashSet<>();
         set1.add("apple");
         Set<String> set2 = new HashSet<>();
@@ -73,7 +73,7 @@ public class SetDemo {
         System.out.println(setrmv); // [banana]
 
 //      ✅ boolean removeAll(Collection<?> c)
-//      用途：從本集合中移除另一個集合中所有的元素。
+//      用途：移除集合中與指定集合相同的元素。
         Set<String> setrmvA = new HashSet<>(List.of("apple", "banana", "cherry"));
         Set<String> toRemove = new HashSet<>(List.of("banana", "cherry"));
         set.removeAll(toRemove);
