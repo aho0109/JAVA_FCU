@@ -48,7 +48,7 @@ public class SetDemo {
         System.out.println(setconA.containsAll(testconA)); // true
 
 //      ✅ boolean equals(Object o)
-//      用途：比較兩個集合是否元素相同（順序不重要）。
+//      用途：比較兩個集合是否元素相同（內容相同即可、順序不重要）。
         Set<String> aeq = new HashSet<>(List.of("x", "y"));
         Set<String> beq = new HashSet<>(List.of("y", "x"));
         System.out.println(aeq.equals(beq)); // true
@@ -59,7 +59,7 @@ public class SetDemo {
         System.out.println(emptySet.isEmpty()); // true
 
 //      ✅ iterator()
-//      用途：取得一個 Iterator，可以用來逐一走訪集合中的元素（通常用 for-each 也可以）。
+//      用途：取得一個 Iterator，可以用來逐一走訪(遍歷)集合中的元素（通常用 for-each 也可以）。
         Set<String> fruits = new HashSet<>(List.of("apple", "banana"));
         Iterator<String> it = fruits.iterator();
         while(it.hasNext()) {
@@ -100,9 +100,18 @@ public class SetDemo {
         String[] arr = set.toArray(new String[0]);
         System.out.println(Arrays.toString(arr)); // [banana, apple]
 
+//      ✅ int hashCode()
+//      回傳這個集合的雜湊值，常搭配 equals() 使用。
+        Set<String> setHash = new HashSet<>(List.of("apple", "banana"));
+        System.out.println(setHash.hashCode()); // 數字，代表內容的哈希值
 
-
-
+        //✅ static <E> Set<E>.     Set.copyOf(Collection<? extends E> coll)
+        // 這是 Java 10 加入的新方法，用來：
+        // 根據傳入的集合建立「不可變的 Set」，裡面內容會是傳入集合的複製，但不能再修改！
+        List<String> list = List.of("apple", "banana", "cherry");
+        Set<String> copySet = Set.copyOf(list);
+        System.out.println(copySet); // [apple, banana, cherry]
+        //copySet.add("orange"); // 錯誤：UnsupportedOperationException
 
 
 
