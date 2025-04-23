@@ -1,4 +1,4 @@
-package com.lee.self_practice.object_basic.b99_collection;
+package com.lee.self_practice.object_basic.b99_collection.setFamily;
 
 // 不允許重複元素，加入相同值會被忽略。
 // 元素的判斷是否重複，是透過 equals() 和 hashCode() 這兩個方法。
@@ -112,6 +112,7 @@ public class SetDemo {
         Set<String> copySet = Set.copyOf(list);
         System.out.println(copySet); // [apple, banana, cherry]
         //copySet.add("orange"); // 錯誤：UnsupportedOperationException
+
 
 
 

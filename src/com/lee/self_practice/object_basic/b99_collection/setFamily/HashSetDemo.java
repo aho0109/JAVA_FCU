@@ -1,6 +1,5 @@
-package com.lee.self_practice.object_basic.b99_collection;
+package com.lee.self_practice.object_basic.b99_collection.setFamily;
 
-import java.util.Collection;
 import java.util.HashSet;
 
 public class HashSetDemo {
