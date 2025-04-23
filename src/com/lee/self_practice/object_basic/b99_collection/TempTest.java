@@ -1,8 +1,6 @@
 package com.lee.self_practice.object_basic.b99_collection;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.LinkedList;
+import java.util.*;
 
 public class TempTest {
     public static void main(String[] args) {
@@ -27,6 +25,14 @@ public class TempTest {
 
         //
         LinkedHashMap<Integer, String> linkedHashMap = new LinkedHashMap<>();
+
+
+        String[] strArr = new String[]{"man", "bear", "pig"};
+        Collection<String> collectionA = new ArrayList<>(Arrays.asList(strArr));
+        Collection<String> collectionB = new ArrayList<>(List.of("人", "熊", "豬"));
+        System.out.println(collectionA.toString());
+        System.out.println(collectionB.toString());
+
     }
 
 }
