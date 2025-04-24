@@ -35,9 +35,7 @@ public class HashMapDemo {
         // 判斷是否含有某個 value
         System.out.println("有值 30 嗎: " + map.containsValue(30));
 
-        // entrySet()
-        // Set<Map.Entry<K,V>>
-        // 取得所有 entry (鍵值對)
+        // 先複習一下
         String[] strArr = List.of("aaa", "bbb", "ccc").toArray(new String[0]);
         // List會自己判斷如果長度不夠（像 0），toArray() 會自己 new 一個長度剛好的新陣列。
         // 雖然會浪費一個空陣列(會被GC回收)，但實際上new 一個空陣列的成本超低，JVM 對這種操作優化得很好
@@ -46,26 +44,35 @@ public class HashMapDemo {
             System.out.print("字串陣列：");
             System.out.println(str);
         }
+
+        // entrySet()
+        // Set<Map.Entry<K,V>>
+        // 取得所有 entry (鍵值對)
+        System.out.print("直接版：");System.out.println(map.entrySet());
         for (Map.Entry<String, Integer> entry : map.entrySet()) {
             System.out.println("key: " + entry.getKey() + ", value: " + entry.getValue());
         }
-//        for (HashMap<String, Integer> ety : map)
-        System.out.print("直接版：");
-        System.out.println(map.entrySet());
+        // HashMap 本身不是一個可以直接用 for-each 迴圈遍歷的集合，它沒有實作 Iterable 介面。
+        // 所以 for (HashMap<String, Integer> ety : map) 不能這樣寫
+        // 在 Java 裡，能寫 for (XXX item : 集合) 的前提是：
+        // 該物件 ： 必須實作 Iterable<T> 介面，或是一個陣列。
 
         // get()
         // 根據 key 取值，若無回傳 null
         System.out.println("apple 的值: " + map.get("apple"));
 
-        // getOrDefault()
+        // V getOrDefault()
         // 取值，若無回傳預設值
         System.out.println("grape 的值(預設 0): " + map.getOrDefault("grape", 0));
 
-        // isEmpty()
+        // boolean isEmpty()
         System.out.println("map 是空的嗎: " + map.isEmpty());
 
-        // keySet()
+        // Set<K> keySet()
+        // 取得所有 key
         System.out.println("所有 key: " + map.keySet());
+        System.out.println(map.keySet().getClass());
+        System.out.println(map.keySet().getClass().getSimpleName());
 
         // putIfAbsent()
         map.putIfAbsent("banana", 100);  // 已存在，不動作
