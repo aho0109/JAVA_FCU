@@ -20,5 +20,6 @@ class Admin extends Account {
     // 帶參建構子，用來初始化
     public Admin(String userName, String email) {
         super(userName, email);
+        super.isAdmin = this.isAdmin;
     }
 }

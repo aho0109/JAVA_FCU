@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 
 class Account {
     // 原本寫private，GPT建議protected，才是達到繼承和覆蓋
-    protected final boolean isAdmin = false;
+    protected boolean isAdmin = false;
     private String userName;
     private String email;
     private final String time;
@@ -16,7 +16,7 @@ class Account {
         return "【名稱】" + (this.userName != null ? this.userName: "空") + "\t" +
                 "【信箱】" + (this.email != null ? this.email: "空") + "\t" +
                 "【創建時間】" + this.time + "\t" +
-                "【權限】" + (isAdmin ? "管理員": this.getClass().getSimpleName());
+                "【權限】" + (this.isAdmin ? "管理員": this.getClass().getSimpleName());
     }
 
     // 瀏覽
