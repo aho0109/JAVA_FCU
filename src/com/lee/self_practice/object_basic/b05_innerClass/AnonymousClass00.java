@@ -55,6 +55,8 @@ class AnnOut {
     // 演示
     void bothInnerAndAnonymous() {
         // 第二種寫法，當場寫當場用
+        // 因為寫在方法內，所以也是區域內部類別
+        // 故に、匿名區域內部類別
         new AnnTest(){
             int anInt = 666;
             String anStr = "匿名類別，當場寫方法當場用";
