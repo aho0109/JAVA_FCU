@@ -71,3 +71,6 @@ class AnnOut {
 class AnnTest {
     int ATInt = 2020;
 }
+
+
+// 匿名內部類 建構子
