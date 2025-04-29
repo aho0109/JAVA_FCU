@@ -68,6 +68,17 @@ class AnnOut {
             }
         }.print666();
     }
+
+    // 待研究
+    AnnTest anonClass = new AnnTest() {
+        int anInt = 555;
+        String anStr = "匿名類別，同時發生繼承";
+        @Override
+        public String toString() {
+            return anStr + anInt;
+        }
+    };
+
 }
 
 class AnnTest {
