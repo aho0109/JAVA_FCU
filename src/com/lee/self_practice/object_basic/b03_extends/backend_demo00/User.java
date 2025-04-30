@@ -1,4 +1,4 @@
-package com.lee.self_practice.object_basic.b03_extends.backend_demo;
+package com.lee.self_practice.object_basic.b03_extends.backend_demo00;
 
 class User extends Account {
     private int level;

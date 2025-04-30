@@ -1,0 +1,15 @@
+package com.lee.self_practice.object_basic.b03_extends.backend_demo00;
+
+class Guest extends Account {
+    public Guest() {}
+
+    // 不需再寫toString
+
+    // 瀏覽文章
+    @Override
+    public String browse() {
+        return "可憐，只能" + super.browse();
+    }
+
+}
+

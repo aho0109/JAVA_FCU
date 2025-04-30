@@ -1,4 +1,4 @@
-package com.lee.self_practice.object_basic.b03_extends.backend_demo;
+package com.lee.self_practice.object_basic.b03_extends.backend_demo00;
 
 class Admin extends Account {
     // 獨有身分別
@@ -20,6 +20,6 @@ class Admin extends Account {
     // 帶參建構子，用來初始化
     public Admin(String userName, String email) {
         super(userName, email);
-        super.isAdmin = this.isAdmin;
+        //super.isAdmin = this.isAdmin;
     }
 }
