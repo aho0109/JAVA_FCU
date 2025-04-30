@@ -1,6 +1,6 @@
 package com.lee.self_practice.object_basic.b03_extends.backend_demo01;
 
-class User extends Account {
+class User extends AbstractAccount implements Accountable {
     private int level;
 
     // 不需再寫toString
@@ -20,8 +20,7 @@ class User extends Account {
     // 新增文章
     // 方便後續示範管理員刪除，才改這寫法
     Article postArticle02(String str) {
-        Article arrr = new Article(str);
-        return arrr;
+        return new Article(str);
     }
 
     // 修改文章

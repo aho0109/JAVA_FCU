@@ -33,6 +33,9 @@ public class Aapp {
         // 管理者刪除該文章
         admin001.deleteArticle(temp);
         System.out.println(temp.getContent());
+
+        // 測試this
+        admin001.printIsAdmin();
     }
 }
 

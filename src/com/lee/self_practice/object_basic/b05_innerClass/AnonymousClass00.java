@@ -14,7 +14,7 @@ public class AnonymousClass00 {
             String anStr = "匿名類別，同時發生繼承";
             @Override
             public String toString() {
-                return anStr + anInt;
+                return anStr + anInt + ATInt;
             }
         }; // 這裡要加****;****
         // 匿名類別是表達式形式定義的，所以結尾以分號;來結束
