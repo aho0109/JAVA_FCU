@@ -4,16 +4,19 @@ public class DemoThis {
     public static void main(String[] args) {
         NormalA normalA = new NormalA();
         normalA.interMethodB();
-        System.out.println();
+        System.out.println("*****************");
 
         System.out.println(normalA.interA);
         System.out.println(InterfaceTT.interA);
-        System.out.println();
+        System.out.println("*****************");
 
         System.out.println(normalA.abstrA);
-        System.out.println();
+        System.out.println("*****************");
 
         normalA.abstrMethodB();
+        System.out.println("*****************");
+
+        normalA.interMethodB();
 
     }
 
@@ -28,6 +31,8 @@ interface InterfaceTT {
     // 8之後可以有default方法，且方法要寫本體
     // 這時若使用this，實際會指向執行期間實作的物件
     default void interMethodB() {
+        System.out.println(interA);
+        System.out.println(this.interA);
         System.out.println(this.getClass().getSimpleName());
     }
 
@@ -58,8 +63,11 @@ abstract class AbstractInterfaceTT implements InterfaceTT {
 }
 
 class NormalA extends AbstractInterfaceTT {
-    int normalA;
+    int interA = 999;
     int abstrA = 1000;
+
+    int normalA;
+
 
     @Override
     public void interMethodA() {
