@@ -12,9 +12,9 @@ import java.util.Set;
 
 // 提示：用 HashMap<String, Integer>
 // put() 新增、get() 查詢、remove() 移除、entrySet()、keySet() 列出全部
-public class P02 {
+public class HMP02 {
     public static void main(String[] args) {
-        Test01 test01 = new Test01();
+        SchoolSystem schoolSystem = new SchoolSystem();
 
         Scanner scanner = new Scanner(System.in);
         System.out.println("輸入一:新增學生與分數");
@@ -31,20 +31,20 @@ public class P02 {
             } else {
                 switch (request) {
                     case "一":
-                        test01.insert();
+                        schoolSystem.insert();
                         break;
                     case "二":
-                        System.out.println(test01.show());
+                        System.out.println(schoolSystem.show());
                         break;
                     case "三":
                         System.out.println("請輸入欲查詢之學生姓名");
                         String strRead = scanner.nextLine();
-                        test01.showStuScore(strRead);
+                        schoolSystem.showStuScore(strRead);
                         break;
                     case "四":
                         System.out.println("請輸入欲刪除之學生姓名");
                         String strDelete = scanner.nextLine();
-                        test01.removeStu(strDelete);
+                        schoolSystem.removeStu(strDelete);
                         break;
                 }
             }
@@ -53,7 +53,7 @@ public class P02 {
 
 }
 
-class Test01 {
+class SchoolSystem {
     Map<String, Integer> stuScoreMap = new HashMap();
 
     void insert() {
