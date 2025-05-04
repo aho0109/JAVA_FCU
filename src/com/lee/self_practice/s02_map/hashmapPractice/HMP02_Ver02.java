@@ -73,17 +73,25 @@ class SchoolSystemV02 {
         System.out.println("輸入END:結束程序");
     }
 
+    // 新增
+    // 多了錯誤檢查
     void insert() {
-        Scanner scanner = new Scanner(System.in);
-        boolean isEnd = false;
-        while (!isEnd) {
+        while (true) {
             System.out.println("輸入學生姓名，成績(兩者間控一格)，輸入END結束");
             String temp = scanner.nextLine();
             if (temp.equals("END")) {
                 break;
             } else {
                 String[] stuNameAndScore = temp.split("\\s+");
-                stuScoreMap.put(stuNameAndScore[0], Integer.parseInt(stuNameAndScore[1]));
+                if (stuNameAndScore.length == 2) {
+                    try {
+                        String name = stuNameAndScore[0];
+                        int score = Integer.parseInt(stuNameAndScore[1]);
+                        stuScoreMap.put(name, score);
+                    } catch (NumberFormatException e) {
+                        System.out.println("成績輸入無效，請輸入有效數字。");
+                    }
+                }
             }
         }
     }
