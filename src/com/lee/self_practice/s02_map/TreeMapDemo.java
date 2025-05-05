@@ -239,13 +239,13 @@ public class TreeMapDemo {
 
         //38. NavigableMap<K, V> subMap(K fromKey, boolean fromInclusive, K toKey, boolean toInclusive)
         //功能: 返回此映射中鍵範圍從 fromKey 到 toKey 的那部分視圖，範圍是否包括端點由 fromInclusive 和 toInclusive 決定。
-        NavigableMap<Integer, String> subMap = map.subMap(1, true, 3, false);
-        System.out.println(subMap); // 輸出: {1=A}
+        NavigableMap<Integer, String> subMap01 = map.subMap(1, true, 3, false);
+        System.out.println(subMap01); // 輸出: {1=A}
 
         //39. SortedMap<K, V> subMap(K fromKey, K toKey)
         //功能: 返回此映射中鍵範圍從 fromKey（包含）到 toKey（不包含）的那部分視圖。
-        SortedMap<Integer, String> subMap = map.subMap(1, 3);
-        System.out.println(subMap); // 輸出: {1=A}
+        SortedMap<Integer, String> subMap02 = map.subMap(1, 3);
+        System.out.println(subMap02); // 輸出: {1=A}
 
         //40. SortedMap<K, V> tailMap(K fromKey)
         //功能: 返回此映射中鍵大於或等於 fromKey 的那部分視圖(子映射)。
