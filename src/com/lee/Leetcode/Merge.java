@@ -62,7 +62,7 @@ class Test01 {
 class Solution00 {
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
         ListNode prehead = new ListNode();
-        ListNode cur = prehead;
+        ListNode cur = prehead; // cur當工具人，代理人
 
         while (list1 != null && list2 != null) {
             if (list1.val <= list2.val) {
@@ -72,7 +72,7 @@ class Solution00 {
                 cur.next = list2;
                 list2 = list2.next;
             }
-            cur = cur.next;
+            cur = cur.next; // 重點，改變的是cur變數的值，不是prehead的值，prehead繼續爽爽收益
         }
         cur.next = list1 == null ? list2 : list1;
         return prehead.next;
