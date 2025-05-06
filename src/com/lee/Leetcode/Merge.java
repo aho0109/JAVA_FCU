@@ -58,7 +58,7 @@ class Test01 {
     }
 }
 
-
+// 好解答
 class Solution00 {
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
         ListNode prehead = new ListNode();
@@ -74,7 +74,6 @@ class Solution00 {
             }
             cur = cur.next;
         }
-
         cur.next = list1 == null ? list2 : list1;
         return prehead.next;
     }
