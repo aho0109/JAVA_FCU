@@ -46,19 +46,14 @@ public class LinkedHashMapDemo {
 //        常見錯誤提醒：
 //        如果 key 不存在，會返回 null，因此需要處理 null 值的情況。
 //        若傳入 null 作為 key，請確保你的 LinkedHashMap 支援 null 作為 key。
-        LinkedHashMap<String, Integer> map = new LinkedHashMap<>();
-        map.put("A", 1);
         System.out.println(map.get("A"));  // 輸出 1
-        System.out.println(map.get("B"));  // 輸出 null
+        System.out.println(map.get("Z"));  // 輸出 null
 
 //        Set<K> keySet()
 //        用途說明： 返回 LinkedHashMap 中所有鍵的 Set 視圖。
 //        常見錯誤提醒：
 //        keySet() 返回的是 Set，可以保證 key 不重複。
 //        直接操作 keySet() 不會影響原來的 LinkedHashMap，但修改 keySet() 中的元素會影響原來的 Map。
-        LinkedHashMap<String, Integer> map = new LinkedHashMap<>();
-        map.put("A", 1);
-        map.put("B", 2);
         for (String key : map.keySet()) {
             System.out.println(key);  // 輸出 A 和 B
         }
@@ -68,25 +63,21 @@ public class LinkedHashMapDemo {
 //        常見錯誤提醒：
 //        儘管可以設置容量，LinkedHashMap 還是會在達到容量限制時自動擴容。因此，這個方法的主要目的是減少重新分配內存的次數，但仍需要合理估算。
 //        若提供的 numMappings 值過大，可能會造成不必要的內存浪費。
-        LinkedHashMap<String, Integer> map = LinkedHashMap.newLinkedHashMap(100);
+        LinkedHashMap<String, Integer> mapMethodVer = LinkedHashMap.newLinkedHashMap(100);
 
 //        V putFirst(K k, V v)
 //        用途說明： 如果 LinkedHashMap 中不存在此鍵值對，則插入；若已存在，則更新值。該方法將元素插入到最前面。
 //        常見錯誤提醒：
 //        該方法是可選操作，並不一定是所有 LinkedHashMap 實作都支持的。
 //        只會把新插入的元素放在最前面，若是更新已存在的元素，它的順序會保持不變。
-        LinkedHashMap<String, Integer> map = new LinkedHashMap<>();
-        map.put("A", 1);
-        map.putFirst("B", 2);  // 插入到最前面
-        System.out.println(map);  // 輸出 {B=2, A=1}
+        map.putFirst("AAA", 111);  // 插入到最前面
+        System.out.println(map);
 
 //        V putLast(K k, V v)
 //        用途說明： 如果 LinkedHashMap 中不存在此鍵值對，則插入；若已存在，則更新值。該方法將元素插入到最後面。
 //        常見錯誤提醒：
 //        該方法是可選操作，並不一定是所有 LinkedHashMap 實作都支持的。
-        LinkedHashMap<String, Integer> map = new LinkedHashMap<>();
-        map.put("A", 1);
-        map.putLast("B", 2);  // 插入到最後面
+        map.putLast("BBB", 222);  // 插入到最後面
         System.out.println(map);  // 輸出 {A=1, B=2}
 
 //        protected boolean removeEldestEntry(Map.Entry<K, V> eldest)
@@ -94,58 +85,43 @@ public class LinkedHashMapDemo {
 //        常見錯誤提醒：
 //        這個方法是 protected 的，必須在子類中覆寫才能使用。
 //        確保正確的邏輯處理最舊元素的移除，否則可能導致不必要的資料丟失。
-        LinkedHashMap<String, Integer> map = new LinkedHashMap<String, Integer>(5, 0.75F, true) {
+        LinkedHashMap<String, Integer> mapREE = new LinkedHashMap<String, Integer>(5, 0.75F, true) {
             @Override
             protected boolean removeEldestEntry(Map.Entry<String, Integer> eldest) {
                 return size() > 3;  // 當 Map 超過 3 個條目時，移除最舊的條目
             }
         };
-        map.put("A", 1);
-        map.put("B", 2);
-        map.put("C", 3);
-        map.put("D", 4);  // 此時 A 被移除
-        System.out.println(map);  // 輸出 {B=2, C=3, D=4}
+        mapREE.put("A", 1);
+        mapREE.put("B", 2);
+        mapREE.put("C", 3);
+        mapREE.put("D", 4);  // 此時 A 被移除
+        System.out.println(mapREE);  // 輸出 {B=2, C=3, D=4}
 
 //        SequencedMap<K,V> reversed()
 //        用途說明： 返回 LinkedHashMap 的反向順序視圖。
 //        常見錯誤提醒：
 //        reversed() 返回的是一個新的視圖，原 LinkedHashMap 本身不會改變。
 //        reversed() 方法只提供反向的視圖，而不會改變原來的 Map 資料順序。
-        LinkedHashMap<String, Integer> map = new LinkedHashMap<>();
-        map.put("A", 1);
-        map.put("B", 2);
         SequencedMap<String, Integer> reversed = map.reversed();
-        System.out.println(reversed);  // 輸出 {B=2, A=1}
+        System.out.println(reversed);
 
 //        SequencedSet<Map.Entry<K,V>> sequencedEntrySet()
 //        用途說明： 返回按順序排列的 entrySet() 視圖，保持插入或訪問順序。
-        LinkedHashMap<String, Integer> map = new LinkedHashMap<>();
-        map.put("A", 1);
-        map.put("B", 2);
         SequencedSet<Map.Entry<String, Integer>> entries = map.sequencedEntrySet();
         System.out.println(entries);  // 輸出所有條目，按順序排列
 
 //        SequencedSet<K> sequencedKeySet()
 //        用途說明： 返回按順序排列的 keySet() 視圖。
-        LinkedHashMap<String, Integer> map = new LinkedHashMap<>();
-        map.put("A", 1);
-        map.put("B", 2);
         SequencedSet<String> keys = map.sequencedKeySet();
         System.out.println(keys);  // 輸出所有鍵，按順序排列
 
 //        SequencedCollection<V> sequencedValues()
 //        用途說明： 返回按順序排列的 values() 視圖。
-        LinkedHashMap<String, Integer> map = new LinkedHashMap<>();
-        map.put("A", 1);
-        map.put("B", 2);
-        SequencedCollection<Integer> values = map.sequencedValues();
-        System.out.println(values);  // 輸出所有值，按順序排列
+        SequencedCollection<Integer> valuesS = map.sequencedValues();
+        System.out.println(valuesS);  // 輸出所有值，按順序排列
 
 //        Collection<V> values()
 //        用途說明： 返回 LinkedHashMap 中所有值的集合。
-        LinkedHashMap<String, Integer> map = new LinkedHashMap<>();
-        map.put("A", 1);
-        map.put("B", 2);
         Collection<Integer> values = map.values();
         System.out.println(values);  // 輸出 [1, 2]
 
