@@ -75,6 +75,30 @@ public class Practice02 {
             System.out.println(entry.getKey() + "：" + entry.getValue());
         }
     }
+
+    // 現代寫法，但不用匿名
+    static void ans02_2(TreeMap<String, Integer> treeMapmap) {
+        // 轉成 List
+        List<Map.Entry<String, Integer>> list = new ArrayList<>(treeMapmap.entrySet());
+
+        // 建立 ValueComparator 物件
+        class ValueComparator implements Comparator<Map.Entry<String, Integer>> {
+            @Override
+            public int compare(Map.Entry<String, Integer> o1, Map.Entry<String, Integer> o2) {
+                return o1.getValue() - o2.getValue();
+            }
+        }
+        ValueComparator comparator = new ValueComparator();
+
+        // 用 List 的 sort() 方法 + 自訂比較器排序 (依值由小到大)
+        list.sort(comparator);
+
+        // 印出排序後結果
+        System.out.println("依 value 排序結果：");
+        for (Map.Entry<String, Integer> entry : list) {
+            System.out.println(entry.getKey() + "：" + entry.getValue());
+        }
+    }
 }
 
 
