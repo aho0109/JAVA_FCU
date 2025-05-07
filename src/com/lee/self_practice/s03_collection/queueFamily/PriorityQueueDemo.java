@@ -10,7 +10,8 @@ public class PriorityQueueDemo {
         AbstractQueue<String> abstractQueue = new PriorityQueue<>();
         PriorityQueue<String> priorityQueue = new PriorityQueue<>();
 
-
+        priorityQueue.hashCode();
+        priorityQueue.remove();
 
     }
 }
