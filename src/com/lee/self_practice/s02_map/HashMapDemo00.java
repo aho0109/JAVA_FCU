@@ -6,7 +6,7 @@ import java.util.Map;
 
 public class HashMapDemo00 {
     public static void main(String[] args) {
-        HashMap<String, Integer> map = new HashMap<>();
+        HashMap<String, Integer> map = new HashMap<>(200);
         map.put("apple", 50);
         map.put("banana", 30);
         map.put("cherry", 405);
@@ -20,6 +20,13 @@ public class HashMapDemo00 {
         System.out.println(map);
         System.out.println(map);
         map.entrySet();
+        System.out.println("====================================");
+        for (int i = 0; i < 5; i++) {
+            for (String key : map.keySet()) {
+                System.out.print(key + "\t");
+            }
+            System.out.println();
+        }
 
     }
 }
