@@ -21,6 +21,9 @@ public class LinkedListDemo {
         linkedList.add(4, "F");
         linkedList.add(3, "G");
 
+        // 遍歷依舊是透過next、prev沒錯，
+        // 只是根據索引插入，會改變前後原素的next prev參考
+        // 所以看起來好像變成透過index，但沒有的，依舊是next、prev
         System.out.println("放的順序\n" + "[A, B, C, D, E, F, G]");
         System.out.println("toString()的順序\n" + linkedList.toString()); // [A, B, C, G, D, F, E]
 
