@@ -10,7 +10,7 @@ public class School {
 
         Role studentA = new Student("花瓜", 1999, 5021, 2);
         System.out.println(studentA.getInfo());
-        Role studentB = new Student("沙哭啦拉", 2001, 5022, 1);
+        Role studentB = new Student("沙哭啦", 2001, 5022, 1);
         System.out.println(studentB.getInfo());
 
         SchoolUtility schoolUtility = new SchoolUtility();
