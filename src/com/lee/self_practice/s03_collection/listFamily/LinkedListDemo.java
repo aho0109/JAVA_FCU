@@ -1,10 +1,15 @@
 package com.lee.self_practice.s03_collection.listFamily;
 
-import java.util.LinkedList;
-import java.util.Map;
-import java.util.TreeMap;
+import java.util.*;
 
 public class LinkedListDemo {
+    static void go(Collection collection) {
+        String s;
+        for(Iterator iterator = collection.iterator(); iterator.hasNext(); System.out.print(s + ", ")) {
+            s = (String) iterator.next();
+        }
+    }
+
     public static void main(String[] args) {
         LinkedList<String> linkedList = new LinkedList<>();
 
@@ -17,13 +22,47 @@ public class LinkedListDemo {
         linkedList.add(3, "G");
 
         System.out.println("放的順序\n" + "[A, B, C, D, E, F, G]");
-        System.out.println("toString()的順序\n" + linkedList.toString());
+        System.out.println("toString()的順序\n" + linkedList.toString()); // [A, B, C, G, D, F, E]
 
+        // 語法糖的for-each
         System.out.print("for-each的順序\n" + "[");
         for (String s: linkedList) {
             System.out.print(s + ", ");
         }
+        System.out.println("]"); // [A, B, C, G, D, F, E]
+
+        // 拆開語法糖
+        System.out.print("拆開語法糖for-each的順序\n" + "[");
+        go(linkedList);
+        System.out.println("]"); // [A, B, C, G, D, F, E]
+
+
+        LinkedList<String> linkedList02 = new LinkedList<>();
+
+        linkedList02.add("A");
+        linkedList02.add("B");
+        linkedList02.add("C");
+        linkedList02.add("D");
+        linkedList02.add("E");
+        linkedList02.add("F");
+        linkedList02.add("G");
+
+        System.out.println("放的順序\n" + "[A, B, C, D, E, F, G]");
+        System.out.println("toString()的順序\n" + linkedList02.toString());
+
+        // 語法糖的for-each
+        System.out.print("for-each的順序\n" + "[");
+        for (String s: linkedList02) {
+            System.out.print(s + ", ");
+        }
         System.out.println("]");
+
+        // 拆開語法糖
+        System.out.print("拆開語法糖for-each的順序\n" + "[");
+        go(linkedList02);
+        System.out.println("]");
+
+
 
 //        for (int i = 0; i < linkedList.indexOf(linkedList.peekLast()); i++) {
 //            System.out.println(linkedList.indexOf(i));
