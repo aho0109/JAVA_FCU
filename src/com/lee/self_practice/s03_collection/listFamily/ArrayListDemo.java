@@ -11,7 +11,7 @@ import java.util.ListIterator;
 // implements List<E>, RandomAccess, Cloneable, Serializable
 public class ArrayListDemo {
     public static void main(String[] args) {
-        List<String> fruits = new ArrayList<>();
+        ArrayList<String> fruits = new ArrayList<>();
 
         // add(E e) => Collection 有的方法
         fruits.add("蘋果");
@@ -34,7 +34,7 @@ public class ArrayListDemo {
         fruits.remove(0);
         System.out.println("fruits after remove: " + fruits);  // [西瓜, 鳳梨, 橘子]
 
-        // removeFirst()、removeLast()
+        //✅  removeFirst()、removeLast()
         // 移除並回傳開頭、結尾元素
 
         //✅  E indexOf(Object o)
@@ -88,29 +88,33 @@ public class ArrayListDemo {
             System.out.println(it.previous());
         }
 
-        // static <E> List<E> copyOf(Collection<? extends E> coll)
+        //static <E> List<E>
+        //✅  copyOf(Collection<? extends E> coll)
         System.out.println("=================================");
 
         // AbstractList新增
-        // boolean addAll(int index, Collection<? extends E> c)
-        // protected void removeRange(int fromIndex, int toIndex)
+        // boolean
+        //✅  addAll(int index, Collection<? extends E> c)
+        //✅  protected void removeRange(int fromIndex, int toIndex)
         System.out.println("=================================");
 
         // ArrayList新增
-        // void ensureCapacity(int minCapacity)
+        //✅  void ensureCapacity(int minCapacity)
         // 確保內部陣列容量至少為指定值，避免頻繁擴容
         // 📌 👑 什麼時候該用誰？
         //如果你已經預期資料量多 → 用 ArrayList(int initialCapacity)，一開始就開好容量，效能最佳
         //如果一開始資料量不明，但中途發現需要大量資料 → 用 ensureCapacity()，一次調整容量，避免多次搬陣列
 
-        // void forEach(Consumer<? super E> action)
+        //✅  void forEach(Consumer<? super E> action)
 
-        // boolean removeIf(Predicate<? super E> filter)
+        // boolean
+        //✅  removeIf(Predicate<? super E> filter)
 
-        // void trimToSize()
+        //✅   void trimToSize()
         // 將 ArrayList 的容量調整成目前元素數量，節省記憶體
 
-        // Object clone()
+        // Object
+        //✅  clone()
         // 回傳淺層複製的 ArrayList 新實體，元素不複製
 
 
