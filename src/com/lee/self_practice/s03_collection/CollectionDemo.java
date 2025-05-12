@@ -4,9 +4,10 @@ import java.util.*;
 
 public class CollectionDemo {
     public static void main(String[] args) {
-        Collection<String> hashset = new HashSet<>();
+        HashSet<String> hashset = new HashSet<>();
         //hashset.addAll();
         //hashset.add();
+        hashset.iterator();
 
         //🔹 1. boolean add(E e)
         //說明： 加入一個元素到集合中。若成功加入，回傳 true。
