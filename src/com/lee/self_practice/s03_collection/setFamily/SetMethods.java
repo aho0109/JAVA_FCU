@@ -5,7 +5,7 @@ package com.lee.self_practice.s03_collection.setFamily;
 
 import java.util.*;
 
-public class SetDemo {
+public class SetMethods {
     public static void main(String[] args) {
 
       //✅ add(E e)

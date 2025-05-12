@@ -9,7 +9,7 @@ import java.util.ListIterator;
 
 // extends AbstractList<E>
 // implements List<E>, RandomAccess, Cloneable, Serializable
-public class ArrayListDemo {
+public class ArrayListMethods {
     public static void main(String[] args) {
         ArrayList<String> fruits = new ArrayList<>();
 

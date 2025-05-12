@@ -11,7 +11,7 @@ import java.util.SequencedSet;
 // Java 21 的 LinkedHashSet → 除了順序性，還支援 SequencedSet 新功能，
 // 能夠操作開頭與結尾元素，甚至直接反轉視圖。
 // 底層用 LinkedHashMap 來實作
-public class LinkedHashSetDemo {
+public class LinkedHashSetMethods {
     public static void main(String[] args) {
         // LinkedHashSet()	建立空的 LinkedHashSet
         // LinkedHashSet(Collection<? extends E> c)	建立含指定集合元素的新 LinkedHashSet

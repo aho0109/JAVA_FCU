@@ -2,7 +2,7 @@ package com.lee.self_practice.s03_collection;
 
 import java.util.*;
 
-public class CollectionDemo {
+public class CollectionMethods {
     public static void main(String[] args) {
         HashSet<String> hashset = new HashSet<>();
         //hashset.addAll();
