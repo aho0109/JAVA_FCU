@@ -21,7 +21,7 @@ public class Duplicate {
 
         int a = priorityQueue.poll();
         int b = priorityQueue.poll();
-        if(a == b &) {
+        if(a == b & ) {
 
         }
         return false;
