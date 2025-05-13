@@ -25,6 +25,13 @@ public class Order {
         this.details = details;
     }
 
+    public Order(String customerName, String details) {
+        this.customerName = customerName;
+        this.isVIP = false;
+        this.priority = 99;
+        this.details = details;
+    }
+
     public String toString() {
         return "【" +
                 orderId +
