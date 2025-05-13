@@ -1,8 +1,6 @@
 package com.lee.Leetcode;
 
-import java.util.ArrayList;
-import java.util.Map;
-import java.util.TreeMap;
+import java.util.*;
 
 public class Duplicate {
     public static void main(String[] args) {
@@ -10,22 +8,22 @@ public class Duplicate {
         System.out.println(containsNearbyDuplicate(arr, 2));
     }
     static boolean containsNearbyDuplicate(int[] nums, int k) {
-        boolean ans = true;
         // key放索引值，value放實際值
-        TreeMap<Integer, Integer> treemap = new TreeMap<>();
+        HashMap<Integer, Integer> hashmap = new HashMap<>();
         for(int i = 0; i < nums.length; i++) {
-            treemap.put(i, nums[i]);
+            hashmap.put(i, nums[i]);
         }
 
-        ArrayList<Integer> arrayList = (ArrayList<Integer>) treemap.keySet();
-        for (int i: arrayList) {
-            for (int j: arrayList) {
-                if (i == j & ) {
-
-                }
-            }
+        PriorityQueue<Integer> priorityQueue = new PriorityQueue<>();
+        for (int i: nums) {
+            priorityQueue.add(i);
         }
 
+        int a = priorityQueue.poll();
+        int b = priorityQueue.poll();
+        if(a == b &) {
+
+        }
         return false;
     }
 }
