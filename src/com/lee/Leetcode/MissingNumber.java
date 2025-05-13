@@ -24,6 +24,20 @@ public class MissingNumber {
         return 0;
     }
 
+    // 數學公式
+    // 利用 0 + 1 + 2 + ... + n 的總和，減掉 陣列內所有數字的總和，即得到缺的數字。
+    //
+    static int ans01(int[] nums) {
+        int arr[] = new int[nums.length+1];
+        for(int i=0; i<nums.length; i++){
+            arr[nums[i]]++;
+        }
+        for(int i=0; i<arr.length; i++){
+            if(arr[i] == 0) return i;
+        }
+        return 0;
+    }
+
 
 
     static int test00(int[] nums) {
