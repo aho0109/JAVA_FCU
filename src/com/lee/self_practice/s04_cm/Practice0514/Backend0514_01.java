@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 // 改成<Integer, Product>更接近實務上寫法
-public class Backend0514 {
+public class Backend0514_01 {
     public static void main(String[] args) {
         Product product01 = new Product(1, "apple");
         Product product02 = new Product(2, "toy");
