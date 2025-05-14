@@ -21,7 +21,6 @@ public class Recursion00 {
         }
         System.out.println(ans);
     }
-
     // 遞迴版
     static int test01(int a) {
         if (a == 1 || a == 0) {
