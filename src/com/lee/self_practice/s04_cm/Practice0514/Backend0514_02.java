@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-// 建立一個範例的 List<Order>，包含一些 Order 物件。請確保有不同的客戶 ID，並且至少有一個客戶有多個訂單。
+// 建立一個 List<Order>，包含所有 Order 物件。請確保有不同的客戶 ID，並且至少有一個客戶有多個訂單。
 
 // 對於迴圈中的每一個 Order 物件：
 // 獲取該訂單的 customerId。
@@ -49,8 +49,29 @@ public class Backend0514_02 {
                 map.get(customerId).add(o);
             }else {
                 map.put(customerId, new ArrayList<>());
+                // 常忘記！！！！記得將這一次的Order加進去
                 map.get(customerId).add(o);
             }
+        }
+        return map;
+    }
+
+    static Map<Integer, List<Order>> groupOrdersByCustomerANS(List<Order> list) {
+        HashMap<Integer, List<Order>> map = new HashMap<>();
+        for (Order o : list) {
+            int customerId = o.getCustomerId();
+            List<Order> customerOrders; // 宣告一個變數來存放或取得該客戶的訂單列表
+            if (map.containsKey(customerId)) {
+                // 如果 Map 中已經有這個客戶的 List，就取得它
+                customerOrders = map.get(customerId);
+            } else {
+                // 如果是第一次遇到這個客戶，創建一個新的列表，
+                customerOrders = new ArrayList<>(); // <-- 先創建新的列表
+                // 並將這個新的列表放入 Map 中 (Map 現在知道這個客戶對應哪個列表了)
+                map.put(customerId, customerOrders); // <-- 將新列表放入 Map
+            }
+            // 無論是取得舊的列表還是創建新的列表，都將當前訂單加入這個列表 (使用 customerOrders 變數)
+            customerOrders.add(o);
         }
         return map;
     }
