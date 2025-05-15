@@ -10,7 +10,7 @@ public abstract class Pokemon {
     private int attack;
     private int defence;
 
-
+    // 老師題目用
     public Pokemon(String s) {
         this.name = s;
         this.specie = this.getClass().getSimpleName();
@@ -19,10 +19,8 @@ public abstract class Pokemon {
         this.level = (int) (Math.random()*10 + 1);
         this.level = 10; // 測試同等級
         this.life = 40;
-        //this.attack = (int) (Math.random()*100);
-        this.attack = 10; // 測試攻擊力相等
-        //this.defence = (int) (Math.random()*100);
-        this.defence = 5;
+        this.attack = (int) (Math.random()*100);
+        this.defence = (int) (Math.random()*100);
     }
 
     public Pokemon(String name, int attack) {
