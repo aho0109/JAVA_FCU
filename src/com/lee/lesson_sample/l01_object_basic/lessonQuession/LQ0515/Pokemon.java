@@ -18,14 +18,31 @@ public abstract class Pokemon {
 
         this.level = (int) (Math.random()*10 + 1);
         this.level = 10; // 測試同等級
-        this.life = 1000;
-        this.attack = (int) (Math.random()*100);
-        //this.attack = 100; // 測試攻擊力相等
-        this.defence = (int) (Math.random()*100);
+        this.life = 40;
+        //this.attack = (int) (Math.random()*100);
+        this.attack = 10; // 測試攻擊力相等
+        //this.defence = (int) (Math.random()*100);
+        this.defence = 5;
+    }
+
+    public Pokemon(String name, int attack) {
+        this.name = name;
+        this.specie = this.getClass().getSimpleName();
+        this.candyNum = 50;
+
+        this.level = 10;
+        this.life = 40;
+        this.attack = attack;
+        this.defence = 5;
+
     }
 
     public String toString() {
-        return "【名稱】" + this.name + "【種族】" + this.specie + "【等級】" + this.level + "【糖果數量】" + this.candyNum + "【攻擊力】" + this.attack +  "【防禦力】" + this.defence;
+        return "【名稱】" + this.name + "【種族】" + this.specie + "【糖果數量】" + this.candyNum + "【等級】" + this.level + "【生命值】" + this.life + "【攻擊力】" + this.attack +  "【防禦力】" + this.defence;
+    }
+
+    public void showCurrentStatus() {
+        System.out.println("【名稱】" + this.name + "【生命值】" + this.life);
     }
 
     public void addCandy(int i) {
@@ -73,6 +90,13 @@ public abstract class Pokemon {
 
     public int getLevel() {
         return this.level;
+    }
+
+    public int getLife() {
+        return life;
+    }
+    public void setLife(int life) {
+        this.life = life;
     }
 
     public int getCandyNum() {

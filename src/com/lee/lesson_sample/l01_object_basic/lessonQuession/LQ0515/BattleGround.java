@@ -4,32 +4,27 @@ public class BattleGround {
     public static void main(String[] args) {
         Psyduck psyduck00 = new Psyduck("薑母鴨");
         System.out.println(psyduck00.toString());
-//        psyduck00.addCandy(20);
-//        psyduck00.increaseAttack();
-//        psyduck00.increaseDefence();
-//        psyduck00.levelUp();
-
-        System.out.println("===========");
+//        psyduck00.addCandy(20);psyduck00.increaseAttack();psyduck00.increaseDefence();psyduck00.levelUp();
 
         Pikachu pikachu00 = new Pikachu("賴皮");
         System.out.println(pikachu00.toString());
-//        pikachu00.addCandy(20);
-//        pikachu00.increaseAttack();
-//        pikachu00.increaseDefence();
-//        pikachu00.levelUp();
-
-        System.out.println("===========");
+//        pikachu00.addCandy(20);pikachu00.increaseAttack();pikachu00.increaseDefence();pikachu00.levelUp();
 
         Turtle turtle00 = new Turtle("消防車");
         System.out.println(turtle00.toString());
-//        turtle00.addCandy(20);
-//        turtle00.increaseAttack();
-//        turtle00.increaseDefence();
-//        turtle00.levelUp();
-
+//        turtle00.addCandy(20);turtle00.increaseAttack();turtle00.increaseDefence();turtle00.levelUp();
         System.out.println("===========");
 
+        // 只有一次攻防
         fightV01(pikachu00, turtle00);
+        System.out.println("===========");
+
+        // 至死方休
+        Psyduck psyduck02 = new Psyduck("北京烤鴨", 10);
+        Turtle turtle02 = new Turtle("龜甲萬", 6);
+        System.out.println(psyduck02);
+        System.out.println(turtle02);
+        fightV02(psyduck02, turtle02);
 
     }
 
@@ -72,5 +67,61 @@ public class BattleGround {
                                             : p2.getName() + "勝利！" + "因為" + p2.getName() + "等級高");
         }
 
+    }
+
+    static void fightV02(Pokemon pA, Pokemon pB) {
+        // 決定誰先攻擊，方便以下邏輯撰寫，不用再修正
+        int tempAttackFirst = (int)(Math.random()*10)%2;
+        // 決定誰是p1 p2 方便以下邏輯不需再變更
+        Pokemon p1 = (tempAttackFirst == 0)? pA: pB;
+        Pokemon p2 = (tempAttackFirst != 0)? pA: pB;
+
+        System.out.println(p1.getName() + " VS " + p2.getName());
+
+
+
+        int wave = 1;
+
+        while (p1.getLife() > 0 & p2.getLife() > 0) {
+            int p1Level = p1.getLevel();
+            int p2Level = p2.getLevel();
+            int p1Attack = p1.getAttack();
+            int p2Attack = p2.getAttack();
+            int p1Defence = p1.getDefence();
+            int p2Defence = p2.getDefence();
+            boolean isEven = (p1Level == p2Level);
+            boolean isP1LevelHigh = (p1Level > p2Level);
+            boolean isP2LevelHigh = (p1Level < p2Level);
+            boolean isP1DefeatP2 = (p1Attack > p2Defence);
+            boolean isP2DefeatP1 = (p2Attack > p1Defence);
+
+            System.out.println("第" + wave + "局");
+            if (isEven) {
+                if (p1Attack == p2Defence) {
+                    continue;
+                } else if (isP1DefeatP2) {
+                    // p2破防，p2減血
+                    p2.setLife(p2.getLife() - (p1Attack-p2Defence));
+                    p1.showCurrentStatus();
+                    p2.showCurrentStatus();
+                } else if (isP2DefeatP1){
+                    System.out.println(p1.getName() + "攻擊力太低了！" + p2.getName() + "反擊！");
+                    // p1破防，p1減血
+                    p1.setLife(p1.getLife() - (p2Attack-p1Defence));
+                    p1.showCurrentStatus();
+                    p2.showCurrentStatus();
+                }
+            } else {
+                System.out.println(isP1LevelHigh? p1.getName() + "直接勝利！" + "因為" + p1.getName() + "等級高"
+                        : p2.getName() + "直接勝利！" + "因為" + p2.getName() + "等級高");
+            }
+            // 攻守互換
+            Pokemon temp = p1;
+            p1 = p2;
+            p2 = temp;
+
+            wave++;
+            System.out.println("==================================");
+        }
     }
 }
