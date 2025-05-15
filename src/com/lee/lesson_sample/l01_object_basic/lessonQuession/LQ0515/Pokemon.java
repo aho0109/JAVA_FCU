@@ -3,8 +3,10 @@ package com.lee.lesson_sample.l01_object_basic.lessonQuession.LQ0515;
 public abstract class Pokemon {
     private String name;
     private final String specie;
-    private int level;
     private int candyNum;
+
+    private int level;
+    private int life;
     private int attack;
     private int defence;
 
@@ -12,10 +14,14 @@ public abstract class Pokemon {
     public Pokemon(String s) {
         this.name = s;
         this.specie = this.getClass().getSimpleName();
-        this.level = (int) (Math.random()*200);
         this.candyNum = 50;
-        this.attack = (int) (Math.random()*2000);
-        this.defence = (int) (Math.random()*1000);
+
+        this.level = (int) (Math.random()*10 + 1);
+        this.level = 10; // 測試同等級
+        this.life = 1000;
+        this.attack = (int) (Math.random()*100);
+        //this.attack = 100; // 測試攻擊力相等
+        this.defence = (int) (Math.random()*100);
     }
 
     public String toString() {

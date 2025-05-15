@@ -29,34 +29,48 @@ public class BattleGround {
 
         System.out.println("===========");
 
-        fight(pikachu00, turtle00);
+        fightV01(pikachu00, turtle00);
 
     }
 
-    static void fight(Pokemon p1, Pokemon p2) {
+    static void fightV01(Pokemon pA, Pokemon pB) {
+        // 決定誰先攻擊，方便以下邏輯撰寫，不用再修正
+        int tempAttackFirst = (int)(Math.random()*10)%2;
+        // 決定誰是p1 p2 方便以下邏輯不需再變更
+        Pokemon p1 = (tempAttackFirst == 0)? pA: pB;
+        Pokemon p2 = (tempAttackFirst != 0)? pA: pB;
+
+        System.out.println(p1.getName() + " VS " + p2.getName());
+        
         int p1Level = p1.getLevel();
         int p2Level = p2.getLevel();
         int p1Attack = p1.getAttack();
         int p2Attack = p2.getAttack();
         int p1Defence = p1.getDefence();
         int p2Defence = p2.getDefence();
-        boolean isP1LevelHigh = (p1Level - p2Level) > 0;
-        boolean isP1DefeatP2 = (p1Attack - p2Defence) > 0;
-        boolean isP2DefeatP1 = (p2Attack - p1Defence) > 0;
+        boolean isEven = (p1Level == p2Level);
+        boolean isP1LevelHigh = (p1Level > p2Level);
+        boolean isP2LevelHigh = (p1Level < p2Level);
+        boolean isP1DefeatP2 = (p1Attack > p2Defence);
+        boolean isP2DefeatP1 = (p2Attack > p1Defence);
 
-        System.out.println(p1.getName() + " VS " + p2.getName());
-
-        if(isP1LevelHigh) {
-            System.out.println("A");
-            System.out.println(p1.getName() + "勝利！" + "因為" + p1.getName() + "等級高");
-        } else if (isP2DefeatP1) {
-            System.out.println(p2.getName() + "勝利！" + "因為" + p2.getName() + "的攻擊力" + p2.getAttack() + "，高於" + p1.getName() + "的防禦力" + p1.getDefence());
-        } else if (isP1DefeatP2) {
-            System.out.println(p1.getName() + "勝利！" + "因為" + p1.getName() + "的攻擊力" + p1.getAttack() + "，高於" + p2.getName() + "的防禦力" + p2.getDefence());
+        if (isEven) {
+            if (p1Attack == p2Defence) {
+                System.out.println("C，佛說有緣者");
+                int temp = (int)(Math.random()*10)%2;
+                System.out.println(temp == 0? p1.getName() + "勝利！": p2.getName() + "勝利！");
+            } else if (isP1DefeatP2) {
+                System.out.println(p1.getName() + "勝利！" + "因為" + p1.getName() + "的攻擊力" + p1.getAttack() + "，高於" + p2.getName() + "的防禦力" + p2.getDefence());
+            } else if (isP2DefeatP1){
+                System.out.println(p1.getName() + "攻擊力太低了！" + p2.getName() + "反擊！");
+                System.out.println(p2.getName() + "勝利！" + "因為" + p2.getName() + "的攻擊力" + p2.getAttack() + "，高於" + p1.getName() + "的防禦力" + p1.getDefence());
+            } else {
+                System.out.println("誰都打不贏誰！平手！");
+            }
         } else {
-            System.out.println("C，佛說有緣者");
-            int temp = (int)(Math.random()*10)%2;
-            System.out.println(temp == 0? p1.getName() + "勝利！": p2.getName() + "勝利！");
+            System.out.println(isP1LevelHigh? p1.getName() + "勝利！" + "因為" + p1.getName() + "等級高"
+                                            : p2.getName() + "勝利！" + "因為" + p2.getName() + "等級高");
         }
+
     }
 }
