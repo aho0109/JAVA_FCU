@@ -1,5 +1,7 @@
 package com.lee.lesson_sample.l01_object_basic.lessonQuession.LQ0515;
 
+// 設狀態，true者可以攻擊
+
 public class BattleGround {
     public static void main(String[] args) {
         Psyduck psyduck00 = new Psyduck("薑母鴨");
