@@ -38,11 +38,11 @@ public abstract class Pokemon {
     }
 
     public String toString() {
-        return "【名稱】" + this.name + "【種族】" + this.specie + "【糖果數量】" + this.candyNum + "【等級】" + this.level + "【生命值】" + this.life + "【攻擊力】" + this.attack +  "【防禦力】" + this.defence;
+        return "【名稱】" + this.name + "\t【種族】" + this.specie + "\t【糖果數量】" + this.candyNum + "\t【等級】" + this.level + "\t【生命值】" + this.life + "\t【攻擊力】" + this.attack +  "\t【防禦力】" + this.defence;
     }
 
     public void showCurrentStatus() {
-        System.out.println("【名稱】" + this.name + "【生命值】" + this.life);
+        System.out.println("【名稱】" + this.name + "\t【生命值】" + this.life);
     }
 
     public void addCandy(int i) {
