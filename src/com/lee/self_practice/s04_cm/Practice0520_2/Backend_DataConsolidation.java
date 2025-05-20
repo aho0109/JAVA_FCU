@@ -56,9 +56,14 @@ public class Backend_DataConsolidation {
 
 
         System.out.println("--- Task 5.1: 產品依類別分組 ---");
-        Map<String, List<Product>> map = categorizeProducts(allProducts);
-        System.out.println(map);
+        Map<String, List<Product>> map51 = categorizeProducts(allProducts);
+        System.out.println(map51);
+
         System.out.println("\n--- Task 5.2: 找出銷量最高的 Top 2 商品 (依總數量) ---");
+        Map<String, Double> map52 = getTopNSellingProducts(allOrderItems, allProducts);
+        System.out.println(map52);
+
+
         System.out.println("\n--- Task 5.3: 將高價值客戶 ID 映射到其名稱 ---"); // 訂單金額 >= 100 的客戶
         System.out.println("\n--- Task 5.4: 合併商品銷售總額與折扣 ---");
     }
@@ -84,11 +89,34 @@ public class Backend_DataConsolidation {
     //   1. 計算每個商品的總銷售數量。
     //   2. 根據總銷售數量找到前 n 名的商品。
     //   3. 回傳包含這 Top n 商品及其總數量的 Map。
-    static Map<String, Integer> getTopNSellingProducts() {
-        TreeMap<String, Integer> treeMap = new TreeMap<>();
+    static Map<String, Double> getTopNSellingProducts(List<OrderItem> allOrderItems, List<Product> allProducts) {
+        HashMap<String, Double> hashMap = new HashMap<>();
+        HashMap<Integer, String> hashMapForAllProducts = new HashMap<>();
+        for (Product product: allProducts) {
+            hashMapForAllProducts.put(product.getProductId(), product.getProductName());
+        }
 
-        return treeMap;
+        // productID 銷售總額
+        for (OrderItem oi: allOrderItems) {
+            int pId = oi.getProductId();
+            allProducts.
+            String productName = hashMapForAllProducts.get(pId);
+            if (hashMap.containsKey(pId)) {
+                double origSelling = hashMap.get(pId);
+                double newSelling = oi.getQuantity()*oi.getPricePerItem();
+                hashMap.put(productName, origSelling + newSelling);
+            } else {
+                hashMap.put(productName, oi.getQuantity()*oi.getPricePerItem());
+            }
+        }
+
+
+        return hashMap;
     }
+
+//    static String findProductNameByProductId(int productId) {
+//        return
+//    }
 
 
     // Task 5.3: 將高價值客戶 ID 映射到其名稱 mapHighValueCustomerIdsToNames
