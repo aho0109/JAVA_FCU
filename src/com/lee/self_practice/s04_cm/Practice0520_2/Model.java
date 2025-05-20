@@ -8,15 +8,15 @@ class Product {
     private final String productName;
     private final String category;
 
-    public Product(int productId, String productName, String category) {
+    protected Product(int productId, String productName, String category) {
         this.productId = productId;
         this.productName = productName;
         this.category = category;
     }
 
-    public int getProductId() { return productId; }
-    public String getProductName() { return productName; }
-    public String getCategory() { return category; }
+    protected int getProductId() { return productId; }
+    protected String getProductName() { return productName; }
+    protected String getCategory() { return category; }
 
     @Override
     public String toString() {
@@ -28,13 +28,13 @@ class Customer {
     private final int customerId;
     private final String customerName;
 
-    public Customer(int customerId, String customerName) {
+    protected Customer(int customerId, String customerName) {
         this.customerId = customerId;
         this.customerName = customerName;
     }
 
-    public int getCustomerId() { return customerId; }
-    public String getCustomerName() { return customerName; }
+    protected int getCustomerId() { return customerId; }
+    protected String getCustomerName() { return customerName; }
 
     @Override
     public String toString() {
@@ -49,15 +49,15 @@ class Order {
     private final int customerId;
     private final double amount;
 
-    public Order(int orderId, int customerId, double amount) {
+    protected Order(int orderId, int customerId, double amount) {
         this.orderId = orderId;
         this.customerId = customerId;
         this.amount = amount;
     }
 
-    public int getOrderId() { return orderId; }
-    public int getCustomerId() { return customerId; }
-    public double getAmount() { return amount; }
+    protected int getOrderId() { return orderId; }
+    protected int getCustomerId() { return customerId; }
+    protected double getAmount() { return amount; }
 
     @Override
     public String toString() {
@@ -66,13 +66,13 @@ class Order {
 }
 
 class OrderItem {
-    int orderItemId;
-    int orderId;
-    int productId;
-    int quantity;
-    double pricePerItem;
+    private final int orderItemId;
+    private final int orderId;
+    private final int productId;
+    private int quantity;
+    private double pricePerItem;
 
-    public OrderItem(int orderItemId, int orderId, int productId, int quantity, double pricePerItem) {
+    protected OrderItem(int orderItemId, int orderId, int productId, int quantity, double pricePerItem) {
         this.orderItemId = orderItemId;
         this.orderId = orderId;
         this.productId = productId;
@@ -80,11 +80,11 @@ class OrderItem {
         this.pricePerItem = pricePerItem;
     }
 
-    public int getOrderItemId() { return orderItemId; }
-    public int getOrderId() { return orderId; }
-    public int getProductId() { return productId; }
-    public int getQuantity() { return quantity; }
-    public double getPricePerItem() { return pricePerItem; }
+    protected int getOrderItemId() { return orderItemId; }
+    protected int getOrderId() { return orderId; }
+    protected int getProductId() { return productId; }
+    protected int getQuantity() { return quantity; }
+    protected double getPricePerItem() { return pricePerItem; }
 
     @Override
     public String toString() {

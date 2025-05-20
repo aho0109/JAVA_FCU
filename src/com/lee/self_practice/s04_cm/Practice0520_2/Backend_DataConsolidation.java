@@ -143,7 +143,7 @@ public class Backend_DataConsolidation {
         return topNMap;
     }
 
-    public static Map<String, Double> getTopNSellingProductsStream(List<OrderItem> allOrderItems, List<Product> allProducts, int n) {
+    static Map<String, Double> getTopNSellingProductsStream(List<OrderItem> allOrderItems, List<Product> allProducts, int n) {
 
         // 輔助 Map: 預先建立 productId 到 productName 的映射，方便快速查詢
         Map<Integer, String> productIdToNameMap = allProducts.stream()
