@@ -65,6 +65,7 @@ public class Backend_DataConsolidation {
 
 
         // Task 5.1: 根據產品類別分組產品 categorizeProducts
+        // key category value product(ArrayList)
 
         // Task 5.2: 找出銷量最高的 Top N 商品 (依總數量) getTopNSellingProducts
         //   1. 計算每個商品的總銷售數量。
