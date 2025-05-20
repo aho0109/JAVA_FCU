@@ -20,7 +20,27 @@ public class Backend_Aggregation {
         System.out.println(orderItemList00);
 
         Map<Integer, Double> tempMap = calculateTotalSalesPerProduct(orderItemList00);
-        System.out.println(tempMap);
+        System.out.println("一般Map版：");
+        for (Map.Entry<Integer, Double> entry: tempMap.entrySet()) {
+            System.out.println("商品編號為" + entry.getKey() + "的總銷售額為" + entry.getValue());
+        }
+
+        // map.merge(key,value,(v1,v2) -> v1+v2);
+        TreeMap<Integer, Double> treeMap = new TreeMap<>();
+        for (Map.Entry<Integer, Double> entry: tempMap.entrySet()) {
+            int productId = entry.getKey();
+            double tempProductTotal = entry.getValue();
+            // 這就是 merge 的用法：
+            // 如果 productId 不存在，treeMap.put(productId, tempProductTotal)
+            // 如果 productId 存在，ansMap.put(productId, treeMap.get(productId) + tempProductTotal)
+            treeMap.merge(productId, tempProductTotal, Double::sum);
+            //treeMap.merge(productId, tempProductTotal, (ov, nv) -> ov + nv);
+        }
+
+        System.out.println("TreeMap版：");
+        for (Map.Entry<Integer, Double> entry: treeMap.entrySet()) {
+            System.out.println("商品編號為" + entry.getKey() + "的總銷售額為" + entry.getValue());
+        }
     }
 
     // 計算各商品的總銷售金額
@@ -30,13 +50,12 @@ public class Backend_Aggregation {
             int productId = orderItem.getProductId();
             double tempProductTotal = orderItem.getQuantity()*orderItem.getPricePerItem();
             if (ansMap.containsKey(productId)) {
-                Double d = ansMap.get(productId);
-                d = d + tempProductTotal;
+                double d = ansMap.get(productId) + tempProductTotal;
+                ansMap.put(productId, d);
             } else {
                 ansMap.put(orderItem.getProductId(), orderItem.getQuantity()*orderItem.getPricePerItem());
             }
         }
-
         return ansMap;
     }
 
