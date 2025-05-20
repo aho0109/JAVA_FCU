@@ -20,6 +20,9 @@ public class Backend_Aggregation {
         System.out.println(orderItemList00);
 
         Map<Integer, Double> tempMap = calculateTotalSalesPerProduct(orderItemList00);
+        System.out.println("直接print版：");
+        System.out.println(tempMap);
+
         System.out.println("一般Map版：");
         for (Map.Entry<Integer, Double> entry: tempMap.entrySet()) {
             System.out.println("商品編號為" + entry.getKey() + "的總銷售額為" + entry.getValue());
@@ -38,6 +41,7 @@ public class Backend_Aggregation {
         }
 
         System.out.println("TreeMap版：");
+        System.out.println(tempMap);
         for (Map.Entry<Integer, Double> entry: treeMap.entrySet()) {
             System.out.println("商品編號為" + entry.getKey() + "的總銷售額為" + entry.getValue());
         }
@@ -104,5 +108,15 @@ class OrderItem {
 
     public double getPricePerItem() {
         return pricePerItem;
+    }
+
+    public String toString() {
+        return "OrderItem【"
+                + "orderItemId=" + orderItemId
+                + "orderId=" + orderId
+                + "productId=" + productId
+                + "quantity=" + quantity
+                + "pricePerItem=" + pricePerItem
+                + "】";
     }
 }
