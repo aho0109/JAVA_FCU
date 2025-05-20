@@ -142,9 +142,31 @@ public class Backend_DataConsolidationAns {
         // 2. 將 Map 轉換為 List<Map.Entry> 以便排序
         List<Map.Entry<Integer, Integer>> sortedEntries = new ArrayList<>(productQuantities.entrySet());
 
+
         // 3. 根據總數量降序排序
         // 這裡可以使用 Lambda，因為排序是 Java 8 引入的標準寫法，如果需要嚴格避免，可以寫匿名內部類別
         sortedEntries.sort((entry1, entry2) -> entry2.getValue().compareTo(entry1.getValue()));
+        // 3.5 根據總數量降序排序 - 使用匿名內部類別
+        sortedEntries.sort(new Comparator<Map.Entry<Integer, Integer>>() {
+            @Override
+            public int compare(Map.Entry<Integer, Integer> entry1, Map.Entry<Integer, Integer> entry2) {
+                // 降序排序：用 entry2 的值比較 entry1 的值
+                // 如果是升序，則是 entry1.getValue().compareTo(entry2.getValue());
+                return entry2.getValue().compareTo(entry1.getValue());
+            }
+        });
+        // 3.5.5
+        // 定義一個自定義的 Comparator 類別
+        // 傳入 ValueComparator 的實例，後續再 Collections.sort(entryList, new ValueComparator());
+        class ValueComparator implements Comparator<Map.Entry<String, Integer>> {
+            @Override
+            public int compare(Map.Entry<String, Integer> o1, Map.Entry<String, Integer> o2) {
+                // 按值升序排序
+                return o1.getValue().compareTo(o2.getValue());
+                // 如果要按值降序排序，可以使用: return o2.getValue().compareTo(o1.getValue());
+            }
+        }
+
 
         // 4. 取前 n 名並放入新的 Map
         Map<Integer, Integer> topNMap = new LinkedHashMap<>(); // 使用 LinkedHashMap 保留 Top N 的順序
