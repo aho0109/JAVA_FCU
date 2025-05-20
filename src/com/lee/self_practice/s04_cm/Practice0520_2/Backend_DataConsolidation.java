@@ -64,27 +64,35 @@ public class Backend_DataConsolidation {
         System.out.println("\n--- Task 5.4: 合併商品銷售總額與折扣 ---");
 
 
-        // Task 5.1: 根據產品類別分組產品 categorizeProducts
-        // key category value product(ArrayList)
-
-        // Task 5.2: 找出銷量最高的 Top N 商品 (依總數量) getTopNSellingProducts
-        //   1. 計算每個商品的總銷售數量。
-        //   2. 根據總銷售數量找到前 n 名的商品。
-        //   3. 回傳包含這 Top n 商品及其總數量的 Map。
-
-        // Task 5.3: 將高價值客戶 ID 映射到其名稱 mapHighValueCustomerIdsToNames
-
-        // Task 5.4: 合併商品銷售總額與折扣 combineSalesAndDiscounts
-        // 輸入: Map<Integer, Double> totalSalesMap (商品銷售總額), Map<Integer, Double> productDiscountsMap (商品折扣)
-        // 輸出: Map<Integer, Double> (修改後的 totalSalesMap，折扣會從銷售總額中扣除)
-        // 邏輯: 遍歷 productDiscountsMap，將折扣值從 totalSalesMap 中對應的商品銷售額中扣除。
-        //       如果 totalSalesMap 中沒有該商品，則將折扣值作為該商品的負銷售額（表示僅有折扣）。
-        // 限制: 鼓勵使用 Map.merge()，也可以用傳統 if/else 邏輯。
-
-
-
-
-
-
     }
+
+    // Task 5.1: 根據產品類別分組產品 categorizeProducts
+    // key category value product(ArrayList)
+    static Map<String, List<String>> categorizeProducts(List<Product> allProducts) {
+        HashMap<String, List<String>> hashMap = new HashMap<>();
+        for (Product prod: allProducts) {
+            if () {
+
+            } else {
+                arrayList = new ArrayList<>();
+                hashMap.put(prod.getCategory(), arrayList);
+            }
+
+        }
+        return hashMap;
+    }
+
+    // Task 5.2: 找出銷量最高的 Top N 商品 (依總數量) getTopNSellingProducts
+    //   1. 計算每個商品的總銷售數量。
+    //   2. 根據總銷售數量找到前 n 名的商品。
+    //   3. 回傳包含這 Top n 商品及其總數量的 Map。
+
+    // Task 5.3: 將高價值客戶 ID 映射到其名稱 mapHighValueCustomerIdsToNames
+
+    // Task 5.4: 合併商品銷售總額與折扣 combineSalesAndDiscounts
+    // 輸入: Map<Integer, Double> totalSalesMap (商品銷售總額), Map<Integer, Double> productDiscountsMap (商品折扣)
+    // 輸出: Map<Integer, Double> (修改後的 totalSalesMap，折扣會從銷售總額中扣除)
+    // 邏輯: 遍歷 productDiscountsMap，將折扣值從 totalSalesMap 中對應的商品銷售額中扣除。
+    //       如果 totalSalesMap 中沒有該商品，則將折扣值作為該商品的負銷售額（表示僅有折扣）。
+    // 限制: 鼓勵使用 Map.merge()，也可以用傳統 if/else 邏輯。
 }
