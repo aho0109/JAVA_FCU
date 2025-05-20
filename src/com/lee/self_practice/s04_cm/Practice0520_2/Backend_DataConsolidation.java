@@ -71,8 +71,9 @@ public class Backend_DataConsolidation {
     static Map<String, List<String>> categorizeProducts(List<Product> allProducts) {
         HashMap<String, List<String>> hashMap = new HashMap<>();
         for (Product prod: allProducts) {
-            if () {
-
+            String s = prod.getCategory();
+            if (hashMap.containsKey(s)) {
+                hashMap.get(s).add()
             } else {
                 arrayList = new ArrayList<>();
                 hashMap.put(prod.getCategory(), arrayList);
