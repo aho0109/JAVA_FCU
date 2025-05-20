@@ -90,7 +90,9 @@ public class Backend_DataConsolidation {
     //   2. 根據總銷售數量找到前 n 名的商品。
     //   3. 回傳包含這 Top n 商品及其總數量的 Map。
     static Map<String, Double> getTopNSellingProducts(List<OrderItem> allOrderItems, List<Product> allProducts) {
+        // 用來回傳的<商品名，總銷售額>
         HashMap<String, Double> hashMap = new HashMap<>();
+        // 用來改存allProducts的，方便透過productId快速找到productName(因目前假資料productId和index不匹配)
         HashMap<Integer, String> hashMapForAllProducts = new HashMap<>();
         for (Product product: allProducts) {
             hashMapForAllProducts.put(product.getProductId(), product.getProductName());
@@ -99,18 +101,20 @@ public class Backend_DataConsolidation {
         // productID 銷售總額
         for (OrderItem oi: allOrderItems) {
             int pId = oi.getProductId();
-            allProducts.
             String productName = hashMapForAllProducts.get(pId);
-            if (hashMap.containsKey(pId)) {
-                double origSelling = hashMap.get(pId);
+            // 無此商品名警告
+            if (productName == null) {
+                System.err.println("警告: OrderItem 中商品 ID " + pId + " 未在產品列表中找到。跳過此項目。");
+                continue;
+            }
+            if (hashMap.containsKey(productName)) {
+                double origSelling = hashMap.get(productName);
                 double newSelling = oi.getQuantity()*oi.getPricePerItem();
                 hashMap.put(productName, origSelling + newSelling);
             } else {
                 hashMap.put(productName, oi.getQuantity()*oi.getPricePerItem());
             }
         }
-
-
         return hashMap;
     }
 
