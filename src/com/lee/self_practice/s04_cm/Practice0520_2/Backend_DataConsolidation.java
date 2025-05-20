@@ -1,0 +1,89 @@
+package com.lee.self_practice.s04_cm.Practice0520_2;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class Backend_DataConsolidation {
+    public static void main(String[] args) {
+        // 產品數據
+        List<Product> allProducts = new ArrayList<>();
+        allProducts.add(new Product(101, "Java Programming Book", "Books"));
+        allProducts.add(new Product(102, "Mechanical Keyboard", "Electronics"));
+        allProducts.add(new Product(103, "Ergonomic Mouse", "Electronics"));
+        allProducts.add(new Product(104, "Water Bottle 1L", "Home & Kitchen"));
+        allProducts.add(new Product(105, "Coffee Mug Set", "Home & Kitchen"));
+        allProducts.add(new Product(106, "Python Learning Course", "Books"));
+        allProducts.add(new Product(107, "LED Desk Lamp", "Electronics"));
+
+        // 客戶數據
+        List<Customer> allCustomers = new ArrayList<>();
+        allCustomers.add(new Customer(1, "Alice Smith"));
+        allCustomers.add(new Customer(2, "Bob Johnson"));
+        allCustomers.add(new Customer(3, "Charlie Brown"));
+        allCustomers.add(new Customer(4, "Diana Prince"));
+        allCustomers.add(new Customer(5, "Eve Adams"));
+
+        // 訂單明細數據 (productId, quantity, pricePerItem)
+        List<OrderItem> allOrderItems = new ArrayList<>();
+        allOrderItems.add(new OrderItem(1, 1001, 101, 2, 50.0)); // Book: 100.0
+        allOrderItems.add(new OrderItem(2, 1001, 102, 1, 120.0)); // Keyboard: 120.0
+        allOrderItems.add(new OrderItem(3, 1002, 101, 1, 50.0));  // Book: 50.0
+        allOrderItems.add(new OrderItem(4, 1003, 103, 3, 30.0));  // Mouse: 90.0
+        allOrderItems.add(new OrderItem(5, 1003, 104, 2, 15.0));  // Bottle: 30.0
+        allOrderItems.add(new OrderItem(6, 1004, 102, 2, 120.0)); // Keyboard: 240.0
+        allOrderItems.add(new OrderItem(7, 1005, 105, 1, 25.0));  // Mug: 25.0
+        allOrderItems.add(new OrderItem(8, 1006, 101, 5, 50.0));  // Book: 250.0
+        allOrderItems.add(new OrderItem(9, 1006, 107, 1, 40.0));  // Lamp: 40.0
+        allOrderItems.add(new OrderItem(10, 1007, 103, 1, 30.0)); // Mouse: 30.0
+        allOrderItems.add(new OrderItem(11, 1008, 106, 1, 80.0)); // Python Course: 80.0
+
+        // 訂單數據 (用於 Task 5.3) - 假設這是之前篩選出的高價值訂單
+        List<Order> allOrders = new ArrayList<>();
+        allOrders.add(new Order(1001, 1, 170.0)); // Alice, total 170
+        allOrders.add(new Order(1002, 1, 50.0));  // Alice, total 50
+        allOrders.add(new Order(1003, 3, 120.0)); // Charlie, total 120
+        allOrders.add(new Order(1004, 2, 240.0)); // Bob, total 240
+        allOrders.add(new Order(1005, 5, 25.0));  // Eve, total 25
+        allOrders.add(new Order(1006, 4, 290.0)); // Diana, total 290 (Book + Lamp)
+        allOrders.add(new Order(1007, 3, 30.0));  // Charlie, total 30
+        allOrders.add(new Order(1008, 1, 80.0));  // Alice, total 80
+
+        // 產品折扣數據 (假設來自另一個來源，用於 Task 5.4)
+        Map<Integer, Double> productDiscounts = new HashMap<>();
+        productDiscounts.put(101, 5.0);  // Book discounted by 5.0
+        productDiscounts.put(102, 10.0); // Keyboard discounted by 10.0
+        productDiscounts.put(108, 20.0); // A product not in current sales, but exists in discounts
+        productDiscounts.put(103, 2.0);  // Mouse discounted by 2.0
+
+
+        System.out.println("--- Task 5.1: 產品依類別分組 ---");
+        System.out.println("\n--- Task 5.2: 找出銷量最高的 Top 2 商品 (依總數量) ---");
+        System.out.println("\n--- Task 5.3: 將高價值客戶 ID 映射到其名稱 ---"); // 訂單金額 >= 100 的客戶
+        System.out.println("\n--- Task 5.4: 合併商品銷售總額與折扣 ---");
+
+
+        // Task 5.1: 根據產品類別分組產品
+
+        // Task 5.2: 找出銷量最高的 Top N 商品 (依總數量)
+        //   1. 計算每個商品的總銷售數量。
+        //   2. 根據總銷售數量找到前 n 名的商品。
+        //   3. 回傳包含這 Top n 商品及其總數量的 Map。
+
+        // Task 5.3: 將高價值客戶 ID 映射到其名稱
+
+        // Task 5.4: 合併商品銷售總額與折扣
+        // 輸入: Map<Integer, Double> totalSalesMap (商品銷售總額), Map<Integer, Double> productDiscountsMap (商品折扣)
+        // 輸出: Map<Integer, Double> (修改後的 totalSalesMap，折扣會從銷售總額中扣除)
+        // 邏輯: 遍歷 productDiscountsMap，將折扣值從 totalSalesMap 中對應的商品銷售額中扣除。
+        //       如果 totalSalesMap 中沒有該商品，則將折扣值作為該商品的負銷售額（表示僅有折扣）。
+        // 限制: 鼓勵使用 Map.merge()，也可以用傳統 if/else 邏輯。
+
+
+
+
+
+
+    }
+}
