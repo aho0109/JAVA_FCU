@@ -41,7 +41,9 @@ class Customer {
         return "Customer【" + "customerId=" + customerId + ", customerName='" + customerName + '\'' + '】';
     }
 }
-
+// 一筆訂單可以有多條 OrderItem。
+// 一個 Order 物件通常包含一個或多個 OrderItem 物件。
+// Order 的 amount 就是其所有關聯 OrderItem 的 (quantity * pricePerItem) 總和（可能再加減其他費用）。
 class Order {
     private final int orderId;
     private final int customerId;

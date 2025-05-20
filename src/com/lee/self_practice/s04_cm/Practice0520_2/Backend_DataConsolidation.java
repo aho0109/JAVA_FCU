@@ -1,9 +1,6 @@
 package com.lee.self_practice.s04_cm.Practice0520_2;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class Backend_DataConsolidation {
     public static void main(String[] args) {
@@ -59,26 +56,26 @@ public class Backend_DataConsolidation {
 
 
         System.out.println("--- Task 5.1: 產品依類別分組 ---");
+        Map<String, List<Product>> map = categorizeProducts(allProducts);
+        System.out.println(map);
         System.out.println("\n--- Task 5.2: 找出銷量最高的 Top 2 商品 (依總數量) ---");
         System.out.println("\n--- Task 5.3: 將高價值客戶 ID 映射到其名稱 ---"); // 訂單金額 >= 100 的客戶
         System.out.println("\n--- Task 5.4: 合併商品銷售總額與折扣 ---");
-
-
     }
 
     // Task 5.1: 根據產品類別分組產品 categorizeProducts
     // key category value product(ArrayList)
-    static Map<String, List<String>> categorizeProducts(List<Product> allProducts) {
-        HashMap<String, List<String>> hashMap = new HashMap<>();
+    static Map<String, List<Product>> categorizeProducts(List<Product> allProducts) {
+        HashMap<String, List<Product>> hashMap = new HashMap<>();
         for (Product prod: allProducts) {
             String s = prod.getCategory();
             if (hashMap.containsKey(s)) {
-                hashMap.get(s).add()
+                hashMap.get(s).add(prod);
             } else {
-                arrayList = new ArrayList<>();
-                hashMap.put(prod.getCategory(), arrayList);
+                ArrayList<Product> newarrayList = new ArrayList<>();
+                newarrayList.add(prod);
+                hashMap.put(prod.getCategory(), newarrayList);
             }
-
         }
         return hashMap;
     }
@@ -87,6 +84,12 @@ public class Backend_DataConsolidation {
     //   1. 計算每個商品的總銷售數量。
     //   2. 根據總銷售數量找到前 n 名的商品。
     //   3. 回傳包含這 Top n 商品及其總數量的 Map。
+    static Map<String, Integer> getTopNSellingProducts() {
+        TreeMap<String, Integer> treeMap = new TreeMap<>();
+
+        return treeMap;
+    }
+
 
     // Task 5.3: 將高價值客戶 ID 映射到其名稱 mapHighValueCustomerIdsToNames
 
