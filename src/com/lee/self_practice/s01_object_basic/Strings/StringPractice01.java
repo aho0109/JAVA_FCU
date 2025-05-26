@@ -2,7 +2,7 @@ package com.lee.self_practice.s01_object_basic.Strings;
 
 public class StringPractice01 {
     public static void main(String[] args) {
-        String strA = new String("我"); // 新物件
+        String strA = new String("我"); // 新物件0
         String strB = new String("是"); // 新物件
 
         String strAB = strA + strB; // 不確定
