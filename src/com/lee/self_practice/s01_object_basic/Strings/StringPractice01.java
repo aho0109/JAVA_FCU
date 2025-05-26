@@ -2,11 +2,12 @@ package com.lee.self_practice.s01_object_basic.Strings;
 
 public class StringPractice01 {
     public static void main(String[] args) {
-        String strA = new String("我"); // 新物件0
-        String strB = new String("是"); // 新物件
+        String strA = new String("我"); // 2個新物件，1個放進字串池，1個heap區
+        String strB = new String("是"); // 2個新物件，1個放進字串池，1個heap區
 
-        String strAB = strA + strB; // 不確定
-        String simpleStrAB = "我是"; // 新物件，且放進字串池
+        String strAB = strA + strB; // 等同於
+        // String strAB = new String("我是");
+        String simpleStrAB = "我是"; // 若字串池有，參考到他。若無，1個新物件，且放進字串池
 
         System.out.println(strAB);
         System.out.println(simpleStrAB);
