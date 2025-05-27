@@ -1,6 +1,6 @@
-package com.lee.self_practice.s01_object_basic.b04_abstract_and_interface.backend_demo00_member_v2;
+package com.lee.self_practice.s50_backend_simulate.backend_demo00_member;
 
-class User extends AbstractAccount implements Accountable {
+class User extends Account {
     private int level;
 
     // 不需再寫toString
@@ -20,7 +20,8 @@ class User extends AbstractAccount implements Accountable {
     // 新增文章
     // 方便後續示範管理員刪除，才改這寫法
     Article postArticle02(String str) {
-        return new Article(str);
+        Article arrr = new Article(str);
+        return arrr;
     }
 
     // 修改文章

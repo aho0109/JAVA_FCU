@@ -1,4 +1,4 @@
-package com.lee.self_practice.s01_object_basic.b03_extends.backend_demo00_member;
+package com.lee.self_practice.s50_backend_simulate.backend_demo00_member;
 
 class Admin extends Account {
     // 獨有身分別

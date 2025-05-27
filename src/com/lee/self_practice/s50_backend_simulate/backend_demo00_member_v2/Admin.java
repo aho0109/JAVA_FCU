@@ -1,4 +1,4 @@
-package com.lee.self_practice.s01_object_basic.b04_abstract_and_interface.backend_demo00_member_v2;
+package com.lee.self_practice.s50_backend_simulate.backend_demo00_member_v2;
 
 class Admin extends AbstractAccount implements Accountable {
     // 獨有身分別

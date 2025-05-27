@@ -1,4 +1,4 @@
-package com.lee.self_practice.s01_object_basic.b04_abstract_and_interface.backend_demo00_member_v2;
+package com.lee.self_practice.s50_backend_simulate.backend_demo00_member;
 
 // 作法與要求
 // 請建立一個父類別 Account，並將共用的欄位與方法放進去
@@ -33,9 +33,6 @@ public class Aapp {
         // 管理者刪除該文章
         admin001.deleteArticle(temp);
         System.out.println(temp.getContent());
-
-        // 測試this
-        admin001.printIsAdmin();
     }
 }
 

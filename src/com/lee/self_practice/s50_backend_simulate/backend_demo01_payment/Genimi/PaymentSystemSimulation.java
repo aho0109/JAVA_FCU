@@ -1,8 +1,6 @@
-package com.lee.self_practice.s01_object_basic.b04_abstract_and_interface.backend_demo01_payment.Genimi;
+package com.lee.self_practice.s50_backend_simulate.backend_demo01_payment.Genimi;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
 
 // 主程式 - 模擬執行
