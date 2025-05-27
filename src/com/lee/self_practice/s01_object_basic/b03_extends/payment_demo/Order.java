@@ -1,4 +1,4 @@
-package com.lee.self_practice.s01_object_basic.b03_extends.shopping_demo;
+package com.lee.self_practice.s01_object_basic.b03_extends.payment_demo;
 
 public class Order {
     private int orderId;
