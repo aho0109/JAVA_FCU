@@ -1,12 +1,5 @@
 package com.lee.self_practice.s01_object_basic.b03_extends.payment_demo;
 
-
-// 必須是一個介面
-//定義：
-//connect()
-//disconnect()
-//sendTransaction()
-
 public interface ThirdPartyPaymentGateway {
     // 與第三方支付廠商建立連線。
     // 信用卡或行動支付在交易前，先跟第三方支付 API 建立 Session 或登入。

@@ -1,6 +1,5 @@
 package com.lee.self_practice.s01_object_basic.b03_extends.payment_demo;
 
-// 同時繼承 PaymentMethod 並實作 ThirdPartyPaymentGateway
 public class MobilePayment extends PaymentMethod implements ThirdPartyPaymentGateway{
     // 檢查訂單金額是否合法。
     // 金額必須大於 0，才可以付款。

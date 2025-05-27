@@ -1,11 +1,5 @@
 package com.lee.self_practice.s01_object_basic.b03_extends.payment_demo;
 
-// 一個抽象類別
-//包含付款金額、訂單編號
-//定義抽象方法：
-//validateAmount()
-//processPayment()
-//generateReceipt()
 public abstract class PaymentMethod {
     // 檢查訂單金額是否合法。
     // 金額必須大於 0，才可以付款。
