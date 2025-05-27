@@ -1,6 +1,6 @@
-package com.lee.self_practice.s01_object_basic.b03_extends.backend_demo01;
+package com.lee.self_practice.s01_object_basic.b03_extends.backend_demo00_member;
 
-class Guest extends AbstractAccount implements Accountable {
+class Guest extends Account {
     public Guest() {}
 
     // 不需再寫toString

@@ -1,4 +1,4 @@
-package com.lee.self_practice.s01_object_basic.b03_extends.backend_demo01;
+package com.lee.self_practice.s01_object_basic.b04_abstract_and_interface.backend_demo00_member_v2;
 
 // 作法與要求
 // 請建立一個父類別 Account，並將共用的欄位與方法放進去

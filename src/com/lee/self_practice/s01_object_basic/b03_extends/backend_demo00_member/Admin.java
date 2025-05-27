@@ -1,6 +1,6 @@
-package com.lee.self_practice.s01_object_basic.b03_extends.backend_demo01;
+package com.lee.self_practice.s01_object_basic.b03_extends.backend_demo00_member;
 
-class Admin extends AbstractAccount implements Accountable {
+class Admin extends Account {
     // 獨有身分別
     private final boolean isAdmin = true;
 

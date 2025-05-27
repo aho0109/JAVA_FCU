@@ -1,4 +1,4 @@
-package com.lee.self_practice.s01_object_basic.b03_extends.payment_demo;
+package com.lee.self_practice.s01_object_basic.b04_abstract_and_interface.backend_demo01_payment;
 
 public interface ThirdPartyPaymentGateway {
     // 與第三方支付廠商建立連線。

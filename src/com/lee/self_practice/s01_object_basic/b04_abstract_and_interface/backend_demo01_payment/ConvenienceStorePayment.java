@@ -1,4 +1,4 @@
-package com.lee.self_practice.s01_object_basic.b03_extends.payment_demo;
+package com.lee.self_practice.s01_object_basic.b04_abstract_and_interface.backend_demo01_payment;
 
 public class ConvenienceStorePayment extends PaymentMethod{
     // 檢查訂單金額是否合法。
