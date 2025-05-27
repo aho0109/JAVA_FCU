@@ -10,12 +10,16 @@ public abstract class PaymentMethod {
     // 檢查訂單金額是否合法。
     // 金額必須大於 0，才可以付款。
     // 有些付款方式可能有金額上限，例如超商代碼上限 2 萬，信用卡無上限。
-    abstract void validateAmount(Order order);
+    void validateAmount(Order order) {
+        if (order.getAmount() < 0) {
+            System.out.println("無消費金額");
+        }
+    }
 
     // 執行實際付款行為。
     // 如果是信用卡付款 → 呼叫信用卡第三方 API
     // 如果是超商代碼 → 產生超商付款代碼，顯示給客戶
-    abstract void processPayment();
+    abstract void processPayment(Order order);
 
     // 付款完成後，產生一張付款憑證，證明客戶已經付款。
     // 可能包含：訂單編號、金額、付款方式、交易時間、交易序號（若有）

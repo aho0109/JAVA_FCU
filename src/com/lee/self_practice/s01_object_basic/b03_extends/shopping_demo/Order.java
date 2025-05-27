@@ -24,4 +24,8 @@ public class Order {
     public String getUserName() {
         return userName;
     }
+
+    public String toString() {
+        return "【訂單編號】" + orderId + "【消費金額】" + amount + "【消費人】" + userName;
+    }
 }

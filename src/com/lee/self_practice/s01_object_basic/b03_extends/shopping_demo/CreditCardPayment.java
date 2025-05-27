@@ -2,17 +2,22 @@ package com.lee.self_practice.s01_object_basic.b03_extends.shopping_demo;
 
 // 同時繼承 PaymentMethod 並實作 ThirdPartyPaymentGateway
 public class CreditCardPayment extends PaymentMethod implements ThirdPartyPaymentGateway {
+    boolean isLegal;
+
+
     // 檢查訂單金額是否合法。
     // 金額必須大於 0，才可以付款。
     // 有些付款方式可能有金額上限，例如超商代碼上限 2 萬，信用卡無上限。
     void validateAmount(Order order) {
+        // 檢查大於0
+        super.validateAmount(order);
 
     }
 
     // 執行實際付款行為。
     // 如果是信用卡付款 → 呼叫信用卡第三方 API
     // 如果是超商代碼 → 產生超商付款代碼，顯示給客戶
-    void processPayment() {
+    void processPayment(Order order) {
 
     }
 
@@ -23,6 +28,7 @@ public class CreditCardPayment extends PaymentMethod implements ThirdPartyPaymen
 
     }
 
+    // 第三方
     // 與第三方支付廠商建立連線。
     // 信用卡或行動支付在交易前，先跟第三方支付 API 建立 Session 或登入。
     public void connect() {
