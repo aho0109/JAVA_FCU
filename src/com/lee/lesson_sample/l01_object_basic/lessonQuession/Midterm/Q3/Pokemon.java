@@ -3,7 +3,7 @@ package com.lee.lesson_sample.l01_object_basic.lessonQuession.Midterm.Q3;
 public class Pokemon {
     private static int pokemonCount;
     private final String name;
-    protected String type;
+    private final String type;
     private int level;
     private int candy;
 
@@ -57,13 +57,14 @@ public class Pokemon {
 }
 
 class Psyduck extends Pokemon {
+    private String type;
     public Psyduck(String name) {
         super(name);
         setType();
     }
 
     public void setType() {
-        String type = "Water";
+        this.type = "Water";
     }
 
     @Override
