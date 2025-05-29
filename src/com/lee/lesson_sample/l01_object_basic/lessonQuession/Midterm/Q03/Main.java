@@ -1,4 +1,4 @@
-package com.lee.lesson_sample.l01_object_basic.lessonQuession.Midterm.Q3;
+package com.lee.lesson_sample.l01_object_basic.lessonQuession.Midterm.Q03;
 
 import java.util.Scanner;
 
@@ -7,7 +7,12 @@ import java.util.Scanner;
 // 當使用者輸入 `exit` 時，退出遊戲，並印出最後勝利的寶可夢名稱、屬性、等級、類別名稱與總共創建的寶可夢數量。
 public class Main {
     public static void main(String[] args) {
-        run();
+        // Gym版
+        //run();
+
+        //Gym2版
+        Gym2 gym2 = new Gym2("又是種類名稱又是名稱的，你搞得我好亂啊");
+        gym2.runFight();
     }
 
     static void run() {

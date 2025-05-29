@@ -1,4 +1,4 @@
-package com.lee.lesson_sample.l01_object_basic.lessonQuession.Midterm.Q3;
+package com.lee.lesson_sample.l01_object_basic.lessonQuession.Midterm.Q03;
 
 public class PokemonUtil {
     static final int MAX_LEVEL = 20;

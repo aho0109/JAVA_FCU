@@ -1,4 +1,4 @@
-package com.lee.lesson_sample.l01_object_basic.lessonQuession.Midterm.Q3;
+package com.lee.lesson_sample.l01_object_basic.lessonQuession.Midterm.Q03;
 
 public class Gym {
     String name;
