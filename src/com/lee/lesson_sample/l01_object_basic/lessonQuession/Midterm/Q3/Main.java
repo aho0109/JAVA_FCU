@@ -19,8 +19,8 @@ public class Main {
         Gym gym = new Gym("e04");
         Pokemon lastWinner = null;
         Pokemon newpokemon = null;
-        int curentPokemonNum = Pokemon.getPokemonCount();
-        System.out.println(curentPokemonNum);
+        //int curentPokemonNum = Pokemon.getPokemonCount();
+        //System.out.println(curentPokemonNum);
         while (true) {
             System.out.println("請輸入寶可夢類別名稱（Psyduck, Charizard, Bulbasaur ，或輸入 'exit' 以退出）：");
             String className = scanner.nextLine();
@@ -49,6 +49,8 @@ public class Main {
                         System.out.println("無效的寶可夢類別名稱。請重新輸入。");
                         continue;*/
             }
+            int curentPokemonNum = newpokemon.getPokemonCount();
+
             if (curentPokemonNum < 2) {
                 lastWinner = newpokemon;
                 System.out.println("目前寶可夢數量" + curentPokemonNum);

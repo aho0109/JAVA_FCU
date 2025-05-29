@@ -31,7 +31,7 @@ public class Pokemon {
         return candy;
     }
 
-    public static int getPokemonCount() {
+    public int getPokemonCount() {
         return pokemonCount;
     }
 

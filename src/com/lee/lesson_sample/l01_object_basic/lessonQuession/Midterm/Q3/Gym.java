@@ -39,8 +39,8 @@ public class Gym {
             isPokemon1Win = p1.getLevel() > p2.getLevel();
         }
         System.out.println("*******雙方數值*******");
-        System.out.println("*  " + p1.displayInfo() + "  *");
-        System.out.println("*  " + p2.displayInfo() + "  *");
+        System.out.println(p1.displayInfo());
+        System.out.println(p2.displayInfo());
         System.out.println("*********************");
 
         return isPokemon1Win;
