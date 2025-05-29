@@ -24,9 +24,11 @@ public class Main {
             if (className.equals("exit")) {
                 if (lastWinner != null) {
                     System.out.println("沒人找你對戰，可憐");
+                    System.out.println("目前寶可夢數量" + currentPokemonNum);
                     System.out.println(lastWinner.displayInfo());
                 } else {
                     System.out.println("沒有人對戰，過氣遊戲。");
+                    System.out.println("目前寶可夢數量" + currentPokemonNum);
                 }
                 break;
             }
@@ -42,16 +44,17 @@ public class Main {
             switch (className) {
                 case "Psyduck":
                     newpokemon = new Psyduck(pokemonName);
+                    currentPokemonNum++;
                     break;
                 case "Charizard":
                     newpokemon = new Charizard(pokemonName);
+                    currentPokemonNum++;
                     break;
                 case "Bulbasaur":
                     newpokemon = new Bulbasaur(pokemonName);
+                    currentPokemonNum++;
                     break;
             }
-
-            currentPokemonNum = newpokemon.getPokemonCount();
 
             if (currentPokemonNum < 2) {
                 lastWinner = newpokemon;
@@ -61,13 +64,24 @@ public class Main {
             } else {
                 boolean newWin = gym.fight(newpokemon, lastWinner);
                 lastWinner = newWin ? newpokemon : lastWinner;
-                break;
-            }
 
+                System.out.println("原本2隻寶可夢，活下來的是: ");
+                System.out.println(lastWinner.displayInfo());
+                currentPokemonNum = 1;
+
+                System.out.println("輸入YES繼續戰鬥，輸入NO結束");
+                String yn = scanner.nextLine();
+                switch (yn) {
+                    case "YES":
+                        continue;
+                    case "NO":
+                        System.out.println("總共有" + (lastWinner.getPokemonCount()-1) + "隻寶可夢死亡");
+                        break;
+                }
+            }
+            break;
         }
-        if (currentPokemonNum == 2) {
-            System.out.println("活下來的是: \n" + lastWinner.displayInfo());
-        }
+
     }
 
 
