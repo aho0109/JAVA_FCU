@@ -15,9 +15,9 @@ public class Main {
 
         Gym gym = new Gym("又是種類名稱又是名稱的，你搞得我好亂啊");
         Pokemon lastWinner = null;
-        Pokemon newpokemon = null;
 
         while (true) {
+            Pokemon newpokemon = null;
             System.out.println("請輸入寶可夢種類（Psyduck, Charizard, Bulbasaur ，或輸入 'exit' 以退出）：");
             String className = scanner.nextLine();
             if (className.equals("exit")) {
@@ -64,7 +64,7 @@ public class Main {
             }
 
         }
-        System.out.println(lastWinner.displayInfo());
+        //System.out.println(lastWinner.displayInfo());
     }
 
 
