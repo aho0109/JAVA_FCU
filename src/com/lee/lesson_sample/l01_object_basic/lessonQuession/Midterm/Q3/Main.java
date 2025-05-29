@@ -2,26 +2,21 @@ package com.lee.lesson_sample.l01_object_basic.lessonQuession.Midterm.Q3;
 
 import java.util.Scanner;
 
+// 根據寶可夢類別名稱創建一隻新的 `Pokemon` 的子類別物件，並將其與前一隻獲勝的寶可夢進行對戰。
+// 在每次對戰後，根據獲勝的寶可夢更新上一隻獲勝的寶可夢。
+// 當使用者輸入 `exit` 時，退出遊戲，並印出最後勝利的寶可夢名稱、屬性、等級、類別名稱與總共創建的寶可夢數量。
 public class Main {
     public static void main(String[] args) {
-        //Pokemon pokemon = new Psyduck("操");
-        //System.out.println(pokemon.getType());
-        //Pokemon pokemon1 = new Charizard("幹");
-        //System.out.println(pokemon1.getType());
-
         run();
     }
 
     static void run() {
         Scanner scanner = new Scanner(System.in);
-        // 根據寶可夢類別名稱創建一隻新的 `Pokemon` 的子類別物件，並將其與前一隻獲勝的寶可夢進行對戰。
-        // 在每次對戰後，根據獲勝的寶可夢更新上一隻獲勝的寶可夢。
-        // 當使用者輸入 `exit` 時，退出遊戲，並印出最後勝利的寶可夢名稱、屬性、等級、類別名稱與總共創建的寶可夢數量。
-        Gym gym = new Gym("e04");
+
+        Gym gym = new Gym("又是種類名稱又是名稱的，你搞得我好亂啊");
         Pokemon lastWinner = null;
         Pokemon newpokemon = null;
-        //int curentPokemonNum = Pokemon.getPokemonCount();
-        //System.out.println(curentPokemonNum);
+
         while (true) {
             System.out.println("請輸入寶可夢種類（Psyduck, Charizard, Bulbasaur ，或輸入 'exit' 以退出）：");
             String className = scanner.nextLine();
@@ -54,6 +49,7 @@ public class Main {
                     newpokemon = new Bulbasaur(pokemonName);
                     break;
             }
+
             int curentPokemonNum = newpokemon.getPokemonCount();
 
             if (curentPokemonNum < 2) {
