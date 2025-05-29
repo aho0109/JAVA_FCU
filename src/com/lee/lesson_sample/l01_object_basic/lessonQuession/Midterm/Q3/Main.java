@@ -11,6 +11,7 @@ public class Main {
 
         run();
     }
+
     static void run() {
         Scanner scanner = new Scanner(System.in);
         // 根據寶可夢類別名稱創建一隻新的 `Pokemon` 的子類別物件，並將其與前一隻獲勝的寶可夢進行對戰。
@@ -22,7 +23,7 @@ public class Main {
         //int curentPokemonNum = Pokemon.getPokemonCount();
         //System.out.println(curentPokemonNum);
         while (true) {
-            System.out.println("請輸入寶可夢類別名稱（Psyduck, Charizard, Bulbasaur ，或輸入 'exit' 以退出）：");
+            System.out.println("請輸入寶可夢種類（Psyduck, Charizard, Bulbasaur ，或輸入 'exit' 以退出）：");
             String className = scanner.nextLine();
             if (className.equals("exit")) {
                 if (lastWinner != null) {
@@ -33,6 +34,13 @@ public class Main {
                 }
                 break;
             }
+
+            boolean isTypeLegal = (className.equals("Psyduck") || className.equals("Charizard") || className.equals("Bulbasaur"));
+            if (!isTypeLegal) {
+                System.out.println("無效的寶可夢種類。請重新輸入。");
+                continue;
+            }
+
             System.out.println("請輸入寶可夢名稱：");
             String pokemonName = scanner.nextLine();
             switch (className) {
@@ -45,9 +53,6 @@ public class Main {
                 case "Bulbasaur":
                     newpokemon = new Bulbasaur(pokemonName);
                     break;
-                    /*default:
-                        System.out.println("無效的寶可夢類別名稱。請重新輸入。");
-                        continue;*/
             }
             int curentPokemonNum = newpokemon.getPokemonCount();
 
@@ -55,17 +60,16 @@ public class Main {
                 lastWinner = newpokemon;
                 System.out.println("目前寶可夢數量" + curentPokemonNum);
                 System.out.println("請輸入下一隻");
-                continue;
+                continue; // 不需要，因為我一開始迴圈條件就是true了，會自動問下去，直到>=2
             } else {
                 boolean newWin = gym.fight(newpokemon, lastWinner);
-                lastWinner = newWin? newpokemon: lastWinner;
+                lastWinner = newWin ? newpokemon : lastWinner;
                 break;
             }
 
         }
         System.out.println(lastWinner.displayInfo());
     }
-
 
 
 }
