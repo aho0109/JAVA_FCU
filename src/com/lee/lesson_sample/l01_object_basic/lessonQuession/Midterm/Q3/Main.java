@@ -15,9 +15,10 @@ public class Main {
 
         Gym gym = new Gym("又是種類名稱又是名稱的，你搞得我好亂啊");
         Pokemon lastWinner = null;
+        Pokemon newpokemon = null;
+        int currentPokemonNum = 0;
 
         while (true) {
-            Pokemon newpokemon = null;
             System.out.println("請輸入寶可夢種類（Psyduck, Charizard, Bulbasaur ，或輸入 'exit' 以退出）：");
             String className = scanner.nextLine();
             if (className.equals("exit")) {
@@ -50,11 +51,11 @@ public class Main {
                     break;
             }
 
-            int curentPokemonNum = newpokemon.getPokemonCount();
+            currentPokemonNum = newpokemon.getPokemonCount();
 
-            if (curentPokemonNum < 2) {
+            if (currentPokemonNum < 2) {
                 lastWinner = newpokemon;
-                System.out.println("目前寶可夢數量" + curentPokemonNum);
+                System.out.println("目前寶可夢數量" + currentPokemonNum);
                 System.out.println("請輸入下一隻");
                 continue; // 不需要，因為我一開始迴圈條件就是true了，會自動問下去，直到>=2
             } else {
@@ -64,7 +65,9 @@ public class Main {
             }
 
         }
-        if (lastWinner != null) {System.out.println(lastWinner.displayInfo());}
+        if (currentPokemonNum == 2) {
+            System.out.println("活下來的是: \n" + lastWinner.displayInfo());
+        }
     }
 
 

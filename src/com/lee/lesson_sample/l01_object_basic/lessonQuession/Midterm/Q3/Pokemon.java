@@ -62,11 +62,11 @@ class Psyduck extends Pokemon {
         super(name);
         this.type = "Water";
     }
-    @Override
-    public String displayInfo() {
-        return super.displayInfo() + "\n" +
-                "類別名稱: " + this.getClass().getSimpleName() + "\n";
-    }
+    //@Override
+    //public String displayInfo() {
+    //    return super.displayInfo() + "\n" +
+    //            "類別名稱: " + this.getClass().getSimpleName() + "\n";
+    //}
     @Override
     public String getType() {
         return type;
@@ -79,11 +79,11 @@ class Charizard extends Pokemon {
         super(name);
         this.type = "Fire";
     }
-    @Override
-    public String displayInfo() {
-        return super.displayInfo() + "\n" +
-                "類別名稱: " + this.getClass().getSimpleName() + "\n";
-    }
+    //@Override
+    //public String displayInfo() {
+    //    return super.displayInfo() + "\n" +
+    //            "類別名稱: " + this.getClass().getSimpleName() + "\n";
+    //}
     @Override
     public String getType() {
         return type;
@@ -96,11 +96,11 @@ class Bulbasaur extends Pokemon {
         super(name);
         this.type = "Grass";
     }
-    @Override
-    public String displayInfo() {
-        return super.displayInfo() + "\n" +
-                "類別名稱: " + this.getClass().getSimpleName() + "\n";
-    }
+    //@Override
+    //public String displayInfo() {
+    //    return super.displayInfo() + "\n" +
+    //            "類別名稱: " + this.getClass().getSimpleName() + "\n";
+    //}
     @Override
     public String getType() {
         return type;
