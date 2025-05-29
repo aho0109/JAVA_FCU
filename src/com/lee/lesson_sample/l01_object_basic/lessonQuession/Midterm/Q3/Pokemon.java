@@ -3,7 +3,7 @@ package com.lee.lesson_sample.l01_object_basic.lessonQuession.Midterm.Q3;
 public class Pokemon {
     private static int pokemonCount;
     private final String name;
-    private String type;
+    protected String type;
     private int level;
     private int candy;
 
@@ -11,6 +11,7 @@ public class Pokemon {
         this.name = name;
         this.level = PokemonUtil.generateLevel();
         this.candy = PokemonUtil.generateCandy();
+        this.type = "你媽";
         pokemonCount++;
     }
 
@@ -35,9 +36,9 @@ public class Pokemon {
     }
 
     public String displayInfo() {
-        return "名稱: " + this.name + "\n" +
-                "屬性: " + this.type + "\n" +
-                "等級: " + this.level + "\n" +
+        return "名稱: " + getName() + "\n" +
+                "屬性: " + getType() + "\n" +
+                "等級: " + getLevel() + "\n" +
                 "類別名稱: " + this.getClass().getSimpleName() + "\n" +
                 "總共創建的寶可夢數量: " + pokemonCount;
     }
@@ -56,11 +57,15 @@ public class Pokemon {
 }
 
 class Psyduck extends Pokemon {
-    private final String type;
     public Psyduck(String name) {
         super(name);
-        this.type = "Water";
+        setType();
     }
+
+    public void setType() {
+        String type = "Water";
+    }
+
     @Override
     public String displayInfo() {
         return super.displayInfo() + "\n" +
@@ -69,10 +74,9 @@ class Psyduck extends Pokemon {
 }
 
 class Charizard extends Pokemon {
-    private final String type;
+    private final String type = "Fire";
     public Charizard(String name) {
         super(name);
-        this.type = "Fire";
     }
     @Override
     public String displayInfo() {
@@ -82,10 +86,9 @@ class Charizard extends Pokemon {
 }
 
 class Bulbasaur extends Pokemon {
-    private final String type;
+    private final String type = "Grass";
     public Bulbasaur(String name) {
         super(name);
-        this.type = "Grass";
     }
     @Override
     public String displayInfo() {

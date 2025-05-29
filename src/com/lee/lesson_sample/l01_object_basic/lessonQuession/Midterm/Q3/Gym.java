@@ -3,11 +3,15 @@ package com.lee.lesson_sample.l01_object_basic.lessonQuession.Midterm.Q3;
 public class Gym {
     String name;
 
+    public Gym(String name) {
+        this.name = name;
+    }
+
     String getName() {
         return this.name;
     }
 
-    void fight(Pokemon p1, Pokemon p2) {
+    boolean fight(Pokemon p1, Pokemon p2) {
         // 接受兩個Pokemon 物件作為參數，根據以下規則決定勝者：
         // 如果 pokemon1 的等級高於 pokemon2，則 pokemon1獲勝。
         // 如果 pokemon2 的等級高於 pokemon1，則 pokemon2獲勝。
@@ -34,7 +38,7 @@ public class Gym {
         } else {
             isPokemon1Win = p1.getLevel() > p2.getLevel();
         }
-
+        return isPokemon1Win;
     }
 }
 
