@@ -37,6 +37,7 @@ public class Gym {
         }
         System.out.println("*******" + getName() + "*******");
         System.out.println(p1.displayInfo());
+        System.out.println();
         System.out.println(p2.displayInfo());
         System.out.print("******");
         for (int i = 1; i <= getName().length(); i++) {

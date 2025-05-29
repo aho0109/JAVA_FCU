@@ -60,13 +60,12 @@ public class Main {
                 lastWinner = newpokemon;
                 System.out.println("目前寶可夢數量" + currentPokemonNum);
                 System.out.println("請輸入下一隻");
-                continue; // 不需要，因為我一開始迴圈條件就是true了，會自動問下去，直到>=2
+                continue; // 原本的寫法這裡不需要，因為我一開始迴圈條件就是true了，會自動問下去，直到>=2
             } else {
                 boolean newWin = gym.fight(newpokemon, lastWinner);
                 lastWinner = newWin ? newpokemon : lastWinner;
 
-                System.out.println("原本2隻寶可夢，活下來的是: ");
-                System.out.println(lastWinner.displayInfo());
+                System.out.println("原本2隻寶可夢，活下來的是: " + lastWinner.getName());
                 currentPokemonNum = 1;
 
                 System.out.println("輸入YES繼續戰鬥，輸入NO結束");
@@ -75,6 +74,7 @@ public class Main {
                     case "YES":
                         continue;
                     case "NO":
+                        System.out.println("最後活下來的是: " + lastWinner.getName());
                         System.out.println("總共有" + (lastWinner.getPokemonCount()-1) + "隻寶可夢死亡");
                         break;
                 }
