@@ -57,43 +57,52 @@ public class Pokemon {
 }
 
 class Psyduck extends Pokemon {
-    private String type;
+    private final String type;
     public Psyduck(String name) {
         super(name);
-        setType();
-    }
-
-    public void setType() {
         this.type = "Water";
     }
-
     @Override
     public String displayInfo() {
         return super.displayInfo() + "\n" +
                 "類別名稱: " + this.getClass().getSimpleName() + "\n";
+    }
+    @Override
+    public String getType() {
+        return type;
     }
 }
 
 class Charizard extends Pokemon {
-    private final String type = "Fire";
+    private final String type;
     public Charizard(String name) {
         super(name);
+        this.type = "Fire";
     }
     @Override
     public String displayInfo() {
         return super.displayInfo() + "\n" +
                 "類別名稱: " + this.getClass().getSimpleName() + "\n";
+    }
+    @Override
+    public String getType() {
+        return type;
     }
 }
 
 class Bulbasaur extends Pokemon {
-    private final String type = "Grass";
+    private final String type;
     public Bulbasaur(String name) {
         super(name);
+        this.type = "Grass";
     }
     @Override
     public String displayInfo() {
         return super.displayInfo() + "\n" +
                 "類別名稱: " + this.getClass().getSimpleName() + "\n";
+    }
+    @Override
+    public String getType() {
+        return type;
     }
 }
