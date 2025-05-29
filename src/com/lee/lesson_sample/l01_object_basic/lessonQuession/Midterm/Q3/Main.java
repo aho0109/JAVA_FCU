@@ -22,10 +22,10 @@ public class Main {
             String className = scanner.nextLine();
             if (className.equals("exit")) {
                 if (lastWinner != null) {
-                    System.out.println("最後勝利的寶可夢資訊：");
+                    System.out.println("沒人找你對戰，可憐");
                     System.out.println(lastWinner.displayInfo());
                 } else {
-                    System.out.println("沒有寶可夢參加對戰，退出遊戲。");
+                    System.out.println("沒有人對戰，過氣遊戲。");
                 }
                 break;
             }
@@ -64,7 +64,7 @@ public class Main {
             }
 
         }
-        //System.out.println(lastWinner.displayInfo());
+        if (lastWinner != null) {System.out.println(lastWinner.displayInfo());}
     }
 
 
