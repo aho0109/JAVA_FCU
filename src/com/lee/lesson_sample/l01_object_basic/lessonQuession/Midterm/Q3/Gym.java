@@ -15,6 +15,7 @@ public class Gym {
         // Fire 贏 Grass
         // Grass 贏 Water
         // Water 贏 Fire
+
         // 如果屬性相同，則隨機選一位勝者。
         boolean isLevelEqual = (p1.getLevel() == p2.getLevel());
         boolean isTypeEqual = p1.getType().equals(p2.getType());
@@ -22,13 +23,17 @@ public class Gym {
 
         if (isLevelEqual) {
             if (isTypeEqual) {
-
-
+                isPokemon1Win = Math.random() > 0.5;
+            } else {
+                switch (p1.getType()) {
+                    case "Fire" -> isPokemon1Win = p2.getType().equals("Grass");
+                    case "Grass" -> isPokemon1Win = p2.getType().equals("Water");
+                    case "Water" -> isPokemon1Win = p2.getType().equals("Fire");
+                }
             }
         } else {
             isPokemon1Win = p1.getLevel() > p2.getLevel();
         }
-
 
     }
 }
