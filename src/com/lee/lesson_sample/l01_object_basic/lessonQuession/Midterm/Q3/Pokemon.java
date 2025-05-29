@@ -11,7 +11,7 @@ public class Pokemon {
         this.name = name;
         this.level = PokemonUtil.generateLevel();
         this.candy = PokemonUtil.generateCandy();
-        this.type = "你媽";
+        this.type = "你媽說你是" + PokemonUtil.generateType();
         pokemonCount++;
     }
 
@@ -103,5 +103,11 @@ class Bulbasaur extends Pokemon {
     @Override
     public String getType() {
         return type;
+    }
+}
+
+class Whatever extends Pokemon {
+    public Whatever(String name) {
+        super(name);
     }
 }
