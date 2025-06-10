@@ -80,8 +80,8 @@ public class LinkedListDemo {
         treeMap.put(6, "E");
         treeMap.put(3, "F");
         treeMap.put(4, "G");
-        System.out.println("toString()的順序\n" + treeMap.toString());
-        System.out.print("for-each的順序\n" + "[");
+        System.out.println("treeMap toString()的順序\n" + treeMap.toString());
+        System.out.print("treeMap for-each的順序\n" + "[");
         for (Map.Entry<Integer, String> entry: treeMap.entrySet()) {
             System.out.print(entry.getValue() + ", ");
         }
