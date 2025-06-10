@@ -16,6 +16,7 @@ public class HashAndLinkedhash {
         hashMap.put("Y老師", 37);
         hashMap.put("板桑", 55);
         System.out.println(hashMap.entrySet());
+        System.out.println(hashMap.entrySet().iterator());
         System.out.println(hashMap.entrySet().iterator().next()); // node陣列[0]的資料
         System.out.println(hashMap.entrySet().iterator().hasNext());
         // 用Iterator<Map.Entry<K,V>>型別接收 ---> 實際返回EntryIterator物件（有繼承HashIterator）
@@ -28,6 +29,8 @@ public class HashAndLinkedhash {
         System.out.println(linkedHashMap.entrySet());
 
         System.out.println(linkedHashMap.entrySet().iterator()); //Iterator<Map.Entry<K,V>> ---> 實際返回LinkedEntryIterator物件
+        System.out.println(linkedHashMap.entrySet().iterator().next());
+        System.out.println(linkedHashMap.entrySet().iterator().hasNext());
 
         Iterator<Map.Entry<String, Integer>> entryIterator = hashMap.entrySet().iterator(); // node()
     }
