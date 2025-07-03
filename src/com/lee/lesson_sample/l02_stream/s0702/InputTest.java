@@ -1,4 +1,4 @@
-package com.lee.lesson_sample.l02_stream;
+package com.lee.lesson_sample.l02_stream.s0702;
 
 import java.io.BufferedReader;
 import java.io.IOException;
