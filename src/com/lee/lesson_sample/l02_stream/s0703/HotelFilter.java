@@ -4,7 +4,7 @@ import com.lee.lesson_sample.l02_stream.s0702.InputTest;
 
 import java.io.*;
 import java.util.*;
-
+// 測試
 public class HotelFilter {
     public static void main(String[] args) throws FileNotFoundException {
         List<String> taichungHotels = new ArrayList<String>();
