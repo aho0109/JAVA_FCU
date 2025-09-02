@@ -2,6 +2,8 @@ package com.lee.self_practice.s100;
 
 import com.sun.jdi.Value;
 
+import java.util.Scanner;
+
 public class PlayGround0902 {
 
     public static void main(String[] args) {
@@ -10,6 +12,8 @@ public class PlayGround0902 {
         playGround0902.testOne();
         playGround0902.testTwo();
         playGround0902.testThree();
+        // playGround0902.testFive();
+        playGround0902.testSix();
     }
 
     void testOne() {
@@ -67,9 +71,40 @@ public class PlayGround0902 {
 
     }
 
+    // 列出指定範圍內的質數
     void testFive() {
 
+        Scanner sc = new Scanner(System.in);
+        System.out.println("insert start:");
+        int start = sc.nextInt();
+        System.out.println("insert end:");
+        int end = sc.nextInt();
 
+
+        for (int i = start; i <= end; i++) {
+            boolean isAns = true;
+
+            for (int j = 2; j*j <= i; j++) {
+                if (i%j == 0) { // 如果有額外可以整除的話
+                    isAns = false;
+                    break;
+                }
+            }
+            if (isAns) {
+                System.out.println(i);
+            }
+        }
+
+    }
+
+    // 使用巢狀迴圈印出 1 到 9 的九九乘法表。
+    void testSix() {
+        for(int x = 1; x <= 9 ; x++) {
+            for (int y = 1; y <= 9; y++) {
+                System.out.print(y + " * " + x + " = " + (x * y) + "\t");
+            }
+            System.out.println();
+        }
     }
 
 }
