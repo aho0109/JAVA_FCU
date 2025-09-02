@@ -55,4 +55,16 @@ public class PlayGround0902 {
         System.out.println(o.getClass().getName());
     }
 
+    void testFour(int a, int b) {
+
+        int c1 = 6;
+        final int c2 = 6;
+
+        switch (a+b) {
+            case 5:
+            case c2:
+        }
+
+    }
+
 }
