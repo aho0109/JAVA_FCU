@@ -6,10 +6,14 @@ public class PlayGround0902 {
 
     public static void main(String[] args) {
         PlayGround0902 playGround0902 = new PlayGround0902();
+
         playGround0902.testOne();
+        playGround0902.testTwo();
+        playGround0902.testThree();
     }
 
     void testOne() {
+        System.out.println("【testOne】");
         char a = 'Z'; // Z 在 ASCII 中代表 90
         char b = 'Z';
 
@@ -26,5 +30,29 @@ public class PlayGround0902 {
 
     // 算術運算子（+ - * / 等二元運算）
     // 如果運算元是 byte、short 或 char，在運算前會自動提升成 int。
+
+    void testTwo() {
+        System.out.println("【testTwo】");
+        int a = 1;
+        double d = 2.11;
+        float f = 2.1f;
+
+        int five = 5;
+        int two = 2;
+
+        System.out.println(a + d);
+        System.out.println(a + f);
+        System.out.println(five/two);
+
+    }
+
+    void testThree() {
+        System.out.println("【testThree】");
+
+        byte b = 12;
+        short s = 13;
+        Object o = b + s;
+        System.out.println(o.getClass().getName());
+    }
 
 }
