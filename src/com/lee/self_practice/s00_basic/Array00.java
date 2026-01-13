@@ -19,6 +19,7 @@ public class Array00 {
             score[i] = i+7;
             System.out.println("score[" + i + "]的值為" +score[i]);
         }
+        System.out.print("array01得長度" + array01.length) ;
 
 
         // 宣告的同時給值
