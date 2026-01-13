@@ -13,14 +13,18 @@ public class Array00 {
     static void basicTest() {
         // 宣告後再給值，常搭配for迴圈使用
         int[] score = new int[5];
-        int[] array01 = new int[10];
         System.out.println("整數陣列score[]的長度為" + score.length);
         for (int i = 0; i <score.length; i++) {
             score[i] = i+7;
             System.out.println("score[" + i + "]的值為" +score[i]);
         }
-        System.out.print("array01得長度" + array01.length) ;
 
+        int[] array01 = new int[10];
+        System.out.print("array01的長度:" + array01.length);
+        for (int i = 0; i < array01.length; i++){
+            array01[i] = i+10;
+            System.out.println(array01[i]);
+        }
 
         // 宣告的同時給值
         int[] score02 = new int[]{33, 66, 99};
